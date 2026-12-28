@@ -2,6 +2,8 @@
 
 Web para entrenar el examen tipo test: simulacro de 30 preguntas o práctica por temas con corrección inmediata.
 
+El progreso por tema se guarda en el navegador. Al practicar un tema salen 20 preguntas: primero las que no has hecho y luego las falladas.
+
 **Abrir el simulador:** https://mclemente-git.github.io/simulador/
 
 También funciona sin conexión: descarga el repositorio y abre `index.html`.
@@ -26,7 +28,7 @@ Abre el archivo del tema y añade un bloque como este antes del `);` final. El b
   tema: "7.2",
   subtema: "Johnson",
   pregunta: "¿Para qué medida es óptimo Johnson con 2 máquinas?",
-  datos: "Opcional: tabla o datos en texto",
+  datos: "Trabajo  1  2\np        4  2",
   opciones: ["Cmax", "Cmed", "Lmax", "NT"],
   explicacion: "Ninguna otra secuencia da un Cmax menor.",
   fuente: "Tema 7.2 · diap. 16",
@@ -36,7 +38,7 @@ Abre el archivo del tema y añade un bloque como este antes del `);` final. El b
 
 - **La primera opción es siempre la correcta.** La web las baraja.
 - El `id` no se puede repetir.
-- `datos` y `examen` son opcionales. `examen: true` la incluye en «Tipo examen».
+- `datos` y `examen` son opcionales. Si separas las columnas con dos espacios o más, `datos` sale como tabla. `examen: true` la incluye en «Tipo examen».
 - Procura que la correcta no sea siempre la más larga.
 
 El repositorio es público: escribe las preguntas con tus palabras y no subas diapositivas ni exámenes escaneados.
