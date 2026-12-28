@@ -108,10 +108,10 @@ const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i
 const POR_ID=new Map(PREGUNTAS.map(q=>[q.id,q]));
 
 // Lo que se guarda: último resultado de cada pregunta (1 bien, 0 mal), ajustes y sesión a medias
-let D={hist:{},set:{tema:'all',n:30,min:40,pen:0},S:null},guarda=true;
+let D={hist:{},set:{tema:'all',n:30,min:40,pen:1/3},S:null,v:2},guarda=true;
 try{
  const x=JSON.parse(localStorage.getItem(KEY));
- if(x)D={...D,...x,set:{...D.set,...x.set}};
+ if(x){D={...D,...x,set:{...D.set,...x.set},v:2};if(!x.v)D.set.pen=1/3} // antes venía sin penalización
  else for(const id of JSON.parse(localStorage.getItem('do-simulador-v1'))?.fails??[])D.hist[id]=0; // fallos de la versión anterior
 }catch{}
 if(D.S&&!D.S.L.every(x=>POR_ID.has(x.id)))D.S=null;
@@ -169,7 +169,7 @@ function home(){
   return `<button data-tema="${t}"><span><b>${nom}</b><span class="mut">${b?`${b} de ${P.length} acertadas`:`${P.length} preguntas`}</span></span><span class="bar" role="img" aria-label="${p} % acertado"><i style="width:${p}%"></i></span><em aria-hidden="true">›</em></button>`};
  return `<div class="w home"><h1>Dirección de Operaciones</h1><p class="mut">${PREGUNTAS.length} preguntas de PMP, MRP y programación</p>
  ${D.S?`<section class="pend"><p><strong>${D.S.sim?'Simulacro':'Práctica'} a medias</strong><br><span class="mut">Vas por la ${D.S.i+1} de ${D.S.L.length}${D.S.min?'. El reloj sigue corriendo':''}.</span></p><button class="go" id="seguir">Continuar</button></section>`:''}
- <section class="sim"><div><h2>Simulacro de examen</h2><p>${n} preguntas${set.tema==='all'?'':' de '+tema.toLowerCase()}, ${set.min?set.min+' minutos':'sin límite'}${set.pen?', los fallos restan':''}</p></div><button class="go" id="sim">Empezar</button>${open?`<div class="set">${Object.keys(OPC).map(seg).join('')}</div>`:''}<button class="aj" id="aj" aria-expanded="${open}">${open?'Ocultar ajustes':'Cambiar ajustes'}</button></section>
+ <section class="sim"><div><h2>Simulacro de examen</h2><p>${n} preguntas${set.tema==='all'?'':' de '+tema.toLowerCase()}, ${set.min?set.min+' minutos':'sin límite'}${set.pen?`, cada fallo resta ${set.pen===.5?'½':'⅓'}`:''}</p></div><button class="go" id="sim">Empezar</button>${open?`<div class="set">${Object.keys(OPC).map(seg).join('')}</div>`:''}<button class="aj" id="aj" aria-expanded="${open}">${open?'Ocultar ajustes':'Cambiar ajustes'}</button></section>
  <h2>Practicar</h2><div class="rows">${mal?`<button data-tema="mal"><span><b>Mis fallos</b><span class="mut">${mal} ${mal===1?'pregunta':'preguntas'}</span></span><span></span><em aria-hidden="true">›</em></button>`:''}${fila('ex','Tipo examen')}${TEMAS.map(([t,x])=>fila(t,t+' · '+x)).join('')}</div>
  ${guarda?'':'<p class="mut" style="margin-top:20px">Este navegador no deja guardar el progreso.</p>'}</div>`;
 }

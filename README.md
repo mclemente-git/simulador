@@ -1,6 +1,6 @@
 # Simulador de test · Dirección de Operaciones
 
-Web para entrenar el examen tipo test: simulacro de 30 preguntas o práctica por temas con corrección inmediata.
+Web para entrenar el examen tipo test: simulacro de 30 preguntas (cada fallo resta ⅓) o práctica por temas con corrección inmediata.
 
 El progreso por tema se guarda en el navegador. Al practicar un tema salen 20 preguntas: primero las que no has hecho y luego las falladas.
 
