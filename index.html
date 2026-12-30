@@ -2,11 +2,25 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PoliTest</title>
 <meta name="claude:search" content="PoliTest, simulador de examen tipo test de Dirección de Operaciones y Tecnología Química Industrial: selector de asignatura con color propio, simulacros con tiempo y penalización, práctica por temas con la explicación al responder y progreso guardado en el navegador.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c2a66">
 <!-- Icono de la pantalla de inicio: siempre azul oscuro, no cambia con la asignatura -->
 <link rel="apple-touch-icon" sizes="180x180" href="icono/iphone.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="PoliTest">
+<!-- Pantalla de arranque en iPhone: el mismo azul con el que empieza la apertura -->
+<link rel="apple-touch-startup-image" media="screen and (device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icono/inicio/640x1136.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icono/inicio/750x1334.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1242x2208.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icono/inicio/828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1320x2868.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1260x2736.png">
 <style>
 @font-face{font-family:Figtree;src:url(letra/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light;--ink:#16181d;--mut:#5d626c;--line:#e3e5e9;--ac:#0b5fff;--soft:color-mix(in srgb,var(--ac) 9%,#fff);--navy:color-mix(in srgb,var(--ac) 42%,#0b1020);--ok:#17774a;--ok-soft:#e5f5ec;--ko:#b9261c;--ko-soft:#fdebe9}
@@ -41,7 +55,14 @@ h1,h2,p,ol{margin:0}h1,h2{line-height:1.12;text-wrap:balance}ol{padding:0;list-s
 
 /* Logo y apertura */
 .logo{display:block;overflow:visible}.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}.marca .logo{width:38px;height:38px;color:var(--ac)}
-#tel .ap .logo{width:clamp(130px,26vw,200px);height:clamp(130px,26vw,200px);margin-bottom:18px}#tel .ap strong{font-size:clamp(38px,8vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+/* La apertura va en el HTML y se anima con CSS para que sea lo primero que se pinta */
+#ap{position:fixed;inset:0;z-index:60;background:#0c2a66;color:#fff;display:grid;place-content:center;justify-items:center;transition:opacity .55s ease}
+#ap.fuera{opacity:0;pointer-events:none}
+#ap .logo{width:clamp(130px,26vw,200px);height:clamp(130px,26vw,200px);margin-bottom:18px}#ap strong{font-size:clamp(38px,8vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+#ap :is(.pz,strong){opacity:0}#ap.va :is(.pz,strong){animation:sale .45s ease forwards;animation-delay:calc(.15s + var(--i)*.22s)}#ap.va strong{animation-duration:.6s}
+@keyframes sale{to{opacity:1}}
+html:has(#ap:not([hidden],.fuera)){background:#0c2a66;overflow:hidden}
+@media(prefers-reduced-motion:reduce){#ap.va :is(.pz,strong){animation-duration:1ms;animation-delay:0s}}
 
 /* Selector de asignatura */
 .cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
@@ -110,6 +131,7 @@ dialog h2{font-size:22px}dialog p{margin:8px 0 20px}
 }
 @media(min-width:521px){.foot .go{min-width:150px}}
 </style></head><body>
+<div id="ap" class="va" aria-hidden="true"><svg class="logo" viewBox="0 0 100 100" fill="currentColor"><g class="pz" style="--i:0"><rect x="8" y="8" width="38" height="38" rx="11" opacity=".38"/></g><g class="pz" style="--i:1"><rect x="54" y="8" width="38" height="38" rx="11" opacity=".38"/></g><g class="pz" style="--i:2"><rect x="8" y="54" width="38" height="38" rx="11" opacity=".38"/></g><g class="pz" style="--i:3"><path fill-rule="evenodd" d="M65 54h16a11 11 0 0 1 11 11v16a11 11 0 0 1-11 11H65a11 11 0 0 1-11-11V65a11 11 0 0 1 11-11zM61.5 74.5l3.9-3.9 5.1 5.1 10.2-10.2 3.9 3.9-14.1 14.1z"/></g></svg><strong style="--i:4.6">PoliTest</strong></div>
 <main id="app"></main>
 <div id="tel" aria-hidden="true" hidden></div>
 <dialog id="dlg" aria-labelledby="dlg-t"><h2 id="dlg-t"></h2><p id="dlg-p"></p><div class="acts"><button class="go" id="dlg-si"></button><button class="sec" id="dlg-no">Volver</button></div></dialog>
@@ -171,23 +193,26 @@ function cargar(a){
 }
 const tinte=()=>{document.documentElement.style.setProperty('--ac',hex(A));icono()};
 
-// Logo: las cuatro respuestas de un test, dibujadas en 100 x 100; la última es la marcada
-const LOGO=[...[[8,8],[54,8],[8,54]].map(([x,y])=>`<rect x="${x}" y="${y}" width="38" height="38" rx="11" opacity=".38"/>`),'<path fill-rule="evenodd" d="M65 54h16a11 11 0 0 1 11 11v16a11 11 0 0 1-11 11H65a11 11 0 0 1-11-11V65a11 11 0 0 1 11-11zM61.5 74.5l3.9-3.9 5.1 5.1 10.2-10.2 3.9 3.9-14.1 14.1z"/>'];
+// Logo: las cuatro respuestas de un test. Está dibujado en #ap; la última es la marcada
+const LOGO=[...document.querySelectorAll('#ap .pz')].map(e=>e.innerHTML);
 const logo=`<svg class="logo" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${LOGO.map(x=>`<g class="pz">${x}</g>`).join('')}</svg>`;
-// Al abrir o recargar: entran las franjas, se monta el logo y se descubre el inicio
+// Al abrir, recargar o volver a la app: el logo y el nombre aparecen con un fundido y dan paso a la pantalla
+const barra=c=>{$('meta[name=theme-color]').content=c};
+function tapa(){ // deja la apertura quieta, con el fondo azul, lista para empezar
+ turno++;$('#tel').hidden=true;barra('#0c2a66');
+ const a=$('#ap');a.style.transition='none';a.className='';a.hidden=false;a.offsetWidth;a.style.transition='';
+}
 async function apertura(){
- if(quieto()){$('#tel').hidden=true;return}
- const yo=++turno;pon(A);
- $('#tel').insertAdjacentHTML('beforeend',`<p class="ap">${logo}<strong>PoliTest</strong></p>`);$('#tel p').remove();
- anima();await espera(2500);if(yo!==turno)return;
- await mueve(false);if(yo===turno)$('#tel').hidden=true;
+ const a=$('#ap'),yo=++turno;a.classList.add('va');
+ await Promise.all(a.getAnimations({subtree:true}).map(x=>x.finished)).catch(()=>{});if(yo!==turno)return;
+ await espera(quieto()?0:450);if(yo!==turno)return;
+ barra('#ffffff');a.classList.add('fuera');
+ await espera(quieto()?0:580);if(yo===turno)a.hidden=true;
 }
-function anima(){
- document.querySelectorAll('#tel>i').forEach((e,i)=>e.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:460,delay:i*60,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}));
- document.querySelectorAll('#tel .pz').forEach((e,i)=>{const u=i===3;e.style.transformBox='fill-box';e.style.transformOrigin='center';
-  e.animate(u?[{transform:'scale(0)'},{transform:'scale(1.15)',offset:.7},{transform:'none'}]:[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:560,delay:600+i*90+(u?160:0),easing:'cubic-bezier(.2,.9,.25,1.12)',fill:'both'})});
- $('#tel strong').animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:380,delay:1450,easing:'ease-out',fill:'both'});
-}
+// En la app instalada, al salir se tapa la pantalla: el móvil no enseña lo último que había y al volver empieza la apertura
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(S?.end)S=null;menu=false;if($('#dlg').open)$('#dlg').close();draw();tapa()}else apertura();
+});
 const icono=()=>{let l=$('#ico');if(!l){l=document.createElement('link');l.id='ico';l.rel='icon';document.head.append(l)}l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="${hex(A)}"/><g fill="#fff" transform="translate(11 11) scale(.78)">${LOGO.join('')}</g></svg>`)};
 
 // Cambio de asignatura: tapa la pantalla con su color y la descubre
