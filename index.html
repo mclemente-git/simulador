@@ -2,12 +2,12 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PoliTest</title>
 <meta name="claude:search" content="PoliTest, simulador de examen tipo test de Dirección de Operaciones y Tecnología Química Industrial: selector de asignatura con color propio, simulacros con tiempo y penalización, práctica por temas con la explicación al responder y progreso guardado en el navegador.">
-<meta name="theme-color" content="#0c2a66">
+<meta name="theme-color" content="#ffffff">
 <!-- Icono de la pantalla de inicio: siempre azul oscuro, no cambia con la asignatura -->
 <link rel="apple-touch-icon" sizes="180x180" href="icono/iphone.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="PoliTest">
-<!-- Pantalla de arranque en iPhone: el mismo azul con el que empieza la apertura -->
+<!-- Pantalla de arranque en iPhone: el mismo blanco con el que empieza la apertura -->
 <link rel="apple-touch-startup-image" media="screen and (device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icono/inicio/640x1136.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icono/inicio/750x1334.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icono/inicio/1242x2208.png">
@@ -55,13 +55,14 @@ h1,h2,p,ol{margin:0}h1,h2{line-height:1.12;text-wrap:balance}ol{padding:0;list-s
 
 /* Logo y apertura */
 .logo{display:block;overflow:visible}.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}.marca .logo{width:38px;height:38px;color:var(--ac)}
-/* La apertura va en el HTML y se anima con CSS para que sea lo primero que se pinta */
-#ap{position:fixed;inset:0;z-index:60;background:#0c2a66;color:#fff;display:grid;place-content:center;justify-items:center;transition:opacity .55s ease}
+/* La apertura va en el HTML y se anima con CSS para que sea lo primero que se pinta.
+   Fondo blanco: el iPhone tarda en cambiar el color de la barra de estado y con otro color queda una franja */
+#ap{position:fixed;inset:0;z-index:60;background:#fff;color:#0c2a66;display:grid;place-content:center;justify-items:center;transition:opacity .55s ease}
 #ap.fuera{opacity:0;pointer-events:none}
 #ap .logo{width:clamp(130px,26vw,200px);height:clamp(130px,26vw,200px);margin-bottom:18px}#ap strong{font-size:clamp(38px,8vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
 #ap :is(.pz,strong){opacity:0}#ap.va :is(.pz,strong){animation:sale .45s ease forwards;animation-delay:calc(.15s + var(--i)*.22s)}#ap.va strong{animation-duration:.6s}
 @keyframes sale{to{opacity:1}}
-html:has(#ap:not([hidden],.fuera)){background:#0c2a66;overflow:hidden}
+html:has(#ap:not([hidden],.fuera)){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#ap.va :is(.pz,strong){animation-duration:1ms;animation-delay:0s}}
 
 /* Selector de asignatura */
@@ -197,16 +198,15 @@ const tinte=()=>{document.documentElement.style.setProperty('--ac',hex(A));icono
 const LOGO=[...document.querySelectorAll('#ap .pz')].map(e=>e.innerHTML);
 const logo=`<svg class="logo" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${LOGO.map(x=>`<g class="pz">${x}</g>`).join('')}</svg>`;
 // Al abrir, recargar o volver a la app: el logo y el nombre aparecen con un fundido y dan paso a la pantalla
-const barra=c=>{$('meta[name=theme-color]').content=c};
-function tapa(){ // deja la apertura quieta, con el fondo azul, lista para empezar
- turno++;$('#tel').hidden=true;barra('#0c2a66');
+function tapa(){ // deja la apertura quieta, en blanco, lista para empezar
+ turno++;$('#tel').hidden=true;
  const a=$('#ap');a.style.transition='none';a.className='';a.hidden=false;a.offsetWidth;a.style.transition='';
 }
 async function apertura(){
  const a=$('#ap'),yo=++turno;a.classList.add('va');
  await Promise.all(a.getAnimations({subtree:true}).map(x=>x.finished)).catch(()=>{});if(yo!==turno)return;
  await espera(quieto()?0:450);if(yo!==turno)return;
- barra('#ffffff');a.classList.add('fuera');
+ a.classList.add('fuera');
  await espera(quieto()?0:580);if(yo===turno)a.hidden=true;
 }
 // En la app instalada, al salir se tapa la pantalla: el móvil no enseña lo último que había y al volver empieza la apertura
