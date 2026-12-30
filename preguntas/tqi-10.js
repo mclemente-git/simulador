@@ -265,7 +265,8 @@ PREGUNTAS.push(
     "2.500 m³/h"
   ],
   explicacion: "QR = QA − QP.",
-  fuente: "Tema 10 · diap. 17"
+  fuente: "Tema 10 · diap. 17",
+  calculo: true
 },
 {
   id: "tqi-10-020",
@@ -280,7 +281,8 @@ PREGUNTAS.push(
     "36 g/L"
   ],
   explicacion: "CR = (100 · 35 − 50 · 1)/50 = 3.450/50.",
-  fuente: "Tema 10 · diap. 17"
+  fuente: "Tema 10 · diap. 17",
+  calculo: true
 },
 {
   id: "tqi-10-021",
@@ -294,7 +296,8 @@ PREGUNTAS.push(
     "5"
   ],
   explicacion: "CR/CA = 1/(1 − Y) = 1/0,5.",
-  fuente: "Tema 10 · diap. 17 y 20"
+  fuente: "Tema 10 · diap. 17 y 20",
+  calculo: true
 },
 {
   id: "tqi-10-022",
@@ -322,7 +325,8 @@ PREGUNTAS.push(
     "50 L/(m²·h)"
   ],
   explicacion: "J = 50/2,5.",
-  fuente: "Tema 10 · diap. 18"
+  fuente: "Tema 10 · diap. 18",
+  calculo: true
 },
 {
   id: "tqi-10-024",
@@ -336,7 +340,8 @@ PREGUNTAS.push(
     "120.000 m²"
   ],
   explicacion: "2.400 m³/día son 100.000 L/h. Se divide entre 20.",
-  fuente: "Tema 10 · diap. 18"
+  fuente: "Tema 10 · diap. 18",
+  calculo: true
 },
 {
   id: "tqi-10-025",
@@ -364,7 +369,8 @@ PREGUNTAS.push(
     "50 %"
   ],
   explicacion: "R = (40 − 0,8)/40.",
-  fuente: "Tema 10 · diap. 19"
+  fuente: "Tema 10 · diap. 19",
+  calculo: true
 },
 {
   id: "tqi-10-027",
@@ -378,7 +384,8 @@ PREGUNTAS.push(
     "5 g/L"
   ],
   explicacion: "CP = CA · (1 − R) = 10 · 0,05.",
-  fuente: "Tema 10 · diap. 19"
+  fuente: "Tema 10 · diap. 19",
+  calculo: true
 },
 {
   id: "tqi-10-028",
@@ -392,7 +399,8 @@ PREGUNTAS.push(
     "222 %"
   ],
   explicacion: "Y = QP/QA · 100.",
-  fuente: "Tema 10 · diap. 20"
+  fuente: "Tema 10 · diap. 20",
+  calculo: true
 },
 {
   id: "tqi-10-029",
@@ -420,7 +428,8 @@ PREGUNTAS.push(
     "125 m²"
   ],
   explicacion: "QP = 3.000 m³/día = 125.000 L/h. A = 125.000/25.",
-  fuente: "Tema 10 · diap. 18, 20 y 22"
+  fuente: "Tema 10 · diap. 18, 20 y 22",
+  calculo: true
 },
 {
   id: "tqi-10-031",
@@ -532,7 +541,8 @@ PREGUNTAS.push(
     "45"
   ],
   explicacion: "1.111/27 = 41,1. Se redondea hacia arriba para no superar el flujo de diseño.",
-  fuente: "Tema 10 · diap. 33"
+  fuente: "Tema 10 · diap. 33",
+  calculo: true
 },
 {
   id: "tqi-10-039",
@@ -546,7 +556,8 @@ PREGUNTAS.push(
     "2.500 m³/día"
   ],
   explicacion: "(QR + QP) · SSLM = QR · 1,25 · SSLM, así que QR = QP/0,25.",
-  fuente: "Tema 10 · diap. 32 y 33"
+  fuente: "Tema 10 · diap. 32 y 33",
+  calculo: true
 },
 {
   id: "tqi-10-040",
@@ -560,6 +571,264 @@ PREGUNTAS.push(
     "240 kPa"
   ],
   explicacion: "En serie pasa el mismo caudal y las pérdidas se suman.",
-  fuente: "Tema 10 · diap. 32 y 33"
+  fuente: "Tema 10 · diap. 32 y 33",
+  calculo: true
+},
+{
+  id: "tqi-10-041",
+  tema: "10",
+  subtema: "Tipo parcial",
+  pregunta: "Una planta de OI trata 20.000 m³/día de agua con 30.000 ppm de sal. Produce 10.000 m³/día con 2 g/L. ¿Cuánto valen el rechazo y la conversión?",
+  opciones: [
+    "93,3 % y 50 %",
+    "93,3 % y 33 %",
+    "6,7 % y 50 %",
+    "50 % y 93,3 %"
+  ],
+  explicacion: "30.000 ppm son 30 g/L. R = (30 − 2)/30 e Y = 10.000/20.000.",
+  fuente: "Tema 10 · diap. 19 a 21 · parcial de enero 2021",
+  calculo: true,
+  examen: true
+},
+{
+  id: "tqi-10-042",
+  tema: "10",
+  subtema: "Ejercicios de flujo y área",
+  pregunta: "Una membrana de 50 m² da 24 m³/día de permeado. ¿Cuánto vale J?",
+  opciones: [
+    "20 L/(m²·h)",
+    "480 L/(m²·h)",
+    "0,48 L/(m²·h)",
+    "2 L/(m²·h)"
+  ],
+  explicacion: "24 m³/día son 1.000 L/h, y 1.000/50 = 20.",
+  fuente: "Tema 10 · diap. 18",
+  calculo: true
+},
+{
+  id: "tqi-10-043",
+  tema: "10",
+  subtema: "Ejercicios de flujo y área",
+  pregunta: "En un ensayo se recogen 18 L de permeado en 30 minutos con 0,9 m² de membrana. ¿Cuánto vale J?",
+  opciones: [
+    "40 L/(m²·h)",
+    "20 L/(m²·h)",
+    "10 L/(m²·h)",
+    "32 L/(m²·h)"
+  ],
+  explicacion: "18 L en media hora son 36 L/h, y 36/0,9 = 40.",
+  fuente: "Tema 10 · diap. 18",
+  calculo: true
+},
+{
+  id: "tqi-10-044",
+  tema: "10",
+  subtema: "Ejercicios de flujo y área",
+  pregunta: "Se quieren producir 1.200 m³/día con J = 25 L/(m²·h) y módulos de 40 m². ¿Cuántos módulos hacen falta?",
+  opciones: [
+    "50",
+    "48",
+    "2.000",
+    "1.200"
+  ],
+  explicacion: "1.200 m³/día son 50.000 L/h. A = 2.000 m², y 2.000/40 = 50.",
+  fuente: "Tema 10 · diap. 18",
+  calculo: true
+},
+{
+  id: "tqi-10-045",
+  tema: "10",
+  subtema: "Ejercicios de flujo y área",
+  pregunta: "Un MBR produce 83,3 m³/h con 44 módulos de 27 m². ¿A qué flujo trabaja?",
+  opciones: [
+    "70,1 L/(m²·h)",
+    "75,0 L/(m²·h)",
+    "1.894 L/(m²·h)",
+    "14,3 L/(m²·h)"
+  ],
+  explicacion: "A = 44 · 27 = 1.188 m², y 83.300/1.188 = 70,1.",
+  fuente: "Tema 10 · diap. 18 y 33",
+  calculo: true
+},
+{
+  id: "tqi-10-046",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "Se necesitan 9.000 m³/día de permeado con una conversión del 45 %. ¿Cuánto alimento hace falta?",
+  opciones: [
+    "20.000 m³/día",
+    "4.050 m³/día",
+    "16.364 m³/día",
+    "13.050 m³/día"
+  ],
+  explicacion: "QA = QP/Y = 9.000/0,45.",
+  fuente: "Tema 10 · diap. 20",
+  calculo: true
+},
+{
+  id: "tqi-10-047",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "Un agua con 40.000 ppm de sal pasa por una membrana con R = 99 %. ¿Qué concentración tiene el permeado?",
+  opciones: [
+    "0,4 g/L",
+    "4 g/L",
+    "39,6 g/L",
+    "0,04 g/L"
+  ],
+  explicacion: "40.000 ppm son 40 g/L. CP = 40 · 0,01.",
+  fuente: "Tema 10 · diap. 19 y 21",
+  calculo: true
+},
+{
+  id: "tqi-10-048",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "La membrana retiene toda la sal. El alimento tiene 20 g/L y la conversión es del 40 %. ¿Qué concentración tiene el rechazo?",
+  opciones: [
+    "33,3 g/L",
+    "50,0 g/L",
+    "28,0 g/L",
+    "12,0 g/L"
+  ],
+  explicacion: "CR = CA/(1 − Y) = 20/0,60.",
+  fuente: "Tema 10 · diap. 17 y 20",
+  calculo: true
+},
+{
+  id: "tqi-10-049",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "Calcula la concentración del rechazo.",
+  datos: "CA (g/L)  R  Y\n30  90 %  50 %",
+  opciones: [
+    "57 g/L",
+    "60 g/L",
+    "27 g/L",
+    "33 g/L"
+  ],
+  explicacion: "CP = 3 g/L. Con QA = 100, CR = (100 · 30 − 50 · 3)/50.",
+  fuente: "Tema 10 · diap. 17, 19 y 20",
+  calculo: true
+},
+{
+  id: "tqi-10-050",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "El alimento tiene 10 g/L de sal, el rechazo 18 g/L y la conversión es del 50 %. ¿Cuánto vale el índice de rechazo?",
+  opciones: [
+    "80 %",
+    "44 %",
+    "90 %",
+    "20 %"
+  ],
+  explicacion: "Con QA = 100: CP = (1.000 − 50 · 18)/50 = 2 g/L. R = 8/10.",
+  fuente: "Tema 10 · diap. 17, 19 y 20",
+  calculo: true
+},
+{
+  id: "tqi-10-051",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "La membrana retiene toda la sal y el rechazo sale 2,5 veces más concentrado que el alimento. ¿Cuánto vale la conversión?",
+  opciones: [
+    "60 %",
+    "40 %",
+    "25 %",
+    "75 %"
+  ],
+  explicacion: "1/(1 − Y) = 2,5, así que Y = 1 − 0,4.",
+  fuente: "Tema 10 · diap. 17 y 20",
+  calculo: true
+},
+{
+  id: "tqi-10-052",
+  tema: "10",
+  subtema: "Ejercicios de rechazo y conversión",
+  pregunta: "Una planta produce 4.000 m³/día de permeado con 0,5 g/L de sal. ¿Cuánta sal sale con el permeado?",
+  opciones: [
+    "2.000 kg/día",
+    "2 kg/día",
+    "8.000 kg/día",
+    "200 kg/día"
+  ],
+  explicacion: "0,5 g/L equivale a 0,5 kg/m³, y 4.000 · 0,5 = 2.000.",
+  fuente: "Tema 10 · diap. 17",
+  calculo: true
+},
+{
+  id: "tqi-10-053",
+  tema: "10",
+  subtema: "Ejercicios de MBR",
+  pregunta: "El licor de un MBR tiene 12 g/L de SSLM. Según el criterio de clase, ¿qué concentración máxima puede tener el rechazo de un tren?",
+  opciones: [
+    "15 g/L",
+    "12,5 g/L",
+    "24 g/L",
+    "9,6 g/L"
+  ],
+  explicacion: "El límite es 1,25 · SSLM.",
+  fuente: "Tema 10 · diap. 32",
+  calculo: true
+},
+{
+  id: "tqi-10-054",
+  tema: "10",
+  subtema: "Ejercicios de MBR",
+  pregunta: "Un MBR produce 1.000 m³/día. El rechazo sale a 1,25 · SSLM y el permeado sin sólidos. ¿Cuánto licor hay que enviar a las membranas?",
+  opciones: [
+    "5.000 m³/día",
+    "4.000 m³/día",
+    "1.250 m³/día",
+    "2.250 m³/día"
+  ],
+  explicacion: "QR = 1.000/0,25 = 4.000 m³/día, y QL = QR + QP.",
+  fuente: "Tema 10 · diap. 32 y 33",
+  calculo: true
+},
+{
+  id: "tqi-10-055",
+  tema: "10",
+  subtema: "Ejercicios de MBR",
+  pregunta: "Una membrana recibe el licor a 400 kPa y lo saca a 300 kPa. El permeado está a 100 kPa. ¿Cuánto vale la presión transmembrana media?",
+  opciones: [
+    "2,5 bar",
+    "3,5 bar",
+    "1,0 bar",
+    "4,5 bar"
+  ],
+  explicacion: "PTM = (400 + 300)/2 − 100 = 250 kPa.",
+  fuente: "Tema 10 · diap. 31",
+  calculo: true
+},
+{
+  id: "tqi-10-056",
+  tema: "10",
+  subtema: "Ejercicios de MBR",
+  pregunta: "Un módulo tiene 27 m² de membrana en tubos de 8 mm de diámetro y 3 m de longitud. ¿Cuántos tubos lleva, aproximadamente?",
+  opciones: [
+    "358",
+    "1.125",
+    "179",
+    "90"
+  ],
+  explicacion: "Cada tubo tiene π · 0,008 · 3 = 0,0754 m², y 27/0,0754 = 358.",
+  fuente: "Tema 10 · diap. 33",
+  calculo: true
+},
+{
+  id: "tqi-10-057",
+  tema: "10",
+  subtema: "Ejercicios de MBR",
+  pregunta: "En un módulo, el caudal en m³/h es 67,9 · v, con v en m/s. ¿Qué caudal hace falta para 3 m/s?",
+  opciones: [
+    "204 m³/h",
+    "22,6 m³/h",
+    "68 m³/h",
+    "272 m³/h"
+  ],
+  explicacion: "67,9 · 3 = 203,7.",
+  fuente: "Tema 10 · diap. 31 y 33",
+  calculo: true
 }
 );

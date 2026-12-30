@@ -131,9 +131,10 @@ const ASIG={
  do:{sig:'DO',nom:'Dirección de Operaciones',sub:'preguntas de PMP, MRP y programación',key:'do-simulador-v2',n:30,
   temas:[['5','Plan maestro (PMP)'],['6','MRP y CRP'],['7.1','Una máquina'],['7.2','Paralelo y flujo'],['7.3','Taller de trabajo']],
   filtro:[['all','Todo'],['ex','Tipo examen'],['5','Tema 5'],['6','Tema 6'],['7','Tema 7']]},
- tqi:{sig:'TQI',nom:'Tecnología Química Industrial',sub:'preguntas de absorción, extracción, destilación y membranas',key:'tqi-simulador-v1',n:15,
+ tqi:{sig:'TQI',nom:'Tecnología Química Industrial',sub:'preguntas de absorción, extracción, destilación y membranas',key:'tqi-simulador-v1',n:15,calc:.5, // la mitad del simulacro son ejercicios de cálculo
+ 
   temas:[['7','Absorción'],['8','Extracción'],['9','Destilación'],['10','Membranas']],
-  filtro:[['all','Todo'],['7','Tema 7'],['8','Tema 8'],['9','Tema 9'],['10','Tema 10']]}
+  filtro:[['all','Todo'],['ex','Tipo examen'],['calc','Cálculo'],['7','Tema 7'],['8','Tema 8'],['9','Tema 9'],['10','Tema 10']]}
 };
 // Sin verde ni rojo: ya significan acierto y fallo
 const COLOR={azul:'#0b5fff',morado:'#7a2fe0',turquesa:'#00788a',rosa:'#c2186b',naranja:'#b84a00',grafito:'#3a4252'};
@@ -210,7 +211,7 @@ async function entrada(a){
  await espera(260);if(yo!==turno)return;
  await mueve(false);if(yo===turno)$('#tel').hidden=true;
 }
-const pool=t=>PREGUNTAS.filter(q=>t==='all'||(t==='ex'?q.examen:t==='mal'?D.hist[q.id]===0:t==='7'?q.tema.startsWith('7'):q.tema===t));
+const pool=t=>PREGUNTAS.filter(q=>t==='all'||(t==='ex'?q.examen:t==='calc'?q.calculo:t==='mal'?D.hist[q.id]===0:t==='7'?q.tema.startsWith('7'):q.tema===t));
 const q=i=>POR_ID.get(S.L[i].id);
 const good=i=>S.a[i]===S.L[i].o.indexOf(0); // en el banco la correcta es siempre la primera
 const show=i=>S.end||(!S.sim&&S.a[i]!=null);
@@ -226,10 +227,16 @@ function pedir(sim,qs){
  else start(sim,qs);
 }
 // Simulacro: reparte las preguntas por igual entre los temas elegidos
-function simulacro(){
- const P=pool(set.tema),n=Math.min(set.n,P.length),B=mix([...new Set(P.map(x=>x.tema))]).map(t=>mix(P.filter(x=>x.tema===t))),r=[];
+function reparte(P,n){
+ const B=mix([...new Set(P.map(x=>x.tema))]).map(t=>mix(P.filter(x=>x.tema===t))),r=[];
+ n=Math.min(n,P.length);
  while(r.length<n)for(const b of B)if(b.length&&r.length<n)r.push(b.pop());
- return mix(r);
+ return r;
+}
+function simulacro(){
+ const P=pool(set.tema),n=Math.min(set.n,P.length),c=reparte(P.filter(x=>x.calculo),Math.round(n*(ASIG[A].calc??0)));
+ const r=[...c,...reparte(P.filter(x=>!x.calculo),n-c.length)];
+ return mix([...r,...reparte(P.filter(x=>!r.includes(x)),n-r.length)]);
 }
 // Práctica: primero las que no has hecho, luego las falladas y al final las acertadas
 const orden=x=>({undefined:0,0:1,1:2})[D.hist[x.id]];
@@ -261,8 +268,8 @@ function home(){
   return `<button data-tema="${t}"><span><b>${nom}</b><span class="mut">${b?`${b} de ${P.length} acertadas`:`${P.length} preguntas`}</span></span><span class="bar" role="img" aria-label="${p} % acertado"><i style="width:${p}%"></i></span><em aria-hidden="true">›</em></button>`};
  return `<div class="w home"><div class="cab"><span class="marca">${logo}PoliTest</span>${selector()}</div><h1>${ASIG[A].nom}</h1><p class="mut">${PREGUNTAS.length} ${ASIG[A].sub}</p>
  ${D.S?`<section class="pend"><p><strong>${D.S.sim?'Simulacro':'Práctica'} a medias</strong><br><span class="mut">Vas por la ${D.S.i+1} de ${D.S.L.length}${D.S.min?'. El reloj sigue corriendo':''}.</span></p><button class="go" id="seguir">Continuar</button></section>`:''}
- <section class="sim"><div><h2>Simulacro de examen</h2><p>${n} preguntas${set.tema==='all'?'':' de '+tema.toLowerCase()}, ${set.min?set.min+' minutos':'sin límite'}${set.pen?`, cada fallo resta ${set.pen===.5?'½':'⅓'}`:''}</p></div><button class="go" id="sim">Empezar</button>${open?`<div class="set">${Object.keys(OPC).map(seg).join('')}</div>`:''}<button class="aj" id="aj" aria-expanded="${open}">${open?'Ocultar ajustes':'Cambiar ajustes'}</button></section>
- <h2>Practicar</h2><div class="rows">${mal?`<button data-tema="mal"><span><b>Mis fallos</b><span class="mut">${mal} ${mal===1?'pregunta':'preguntas'}</span></span><span></span><em aria-hidden="true">›</em></button>`:''}${pool('ex').length?fila('ex','Tipo examen'):''}${TEMAS.map(([t,x])=>fila(t,t+' · '+x)).join('')}</div>
+ <section class="sim"><div><h2>Simulacro de examen</h2><p>${n} preguntas${set.tema==='all'?'':set.tema==='calc'?' de cálculo':' de '+tema.toLowerCase()}, ${set.min?set.min+' minutos':'sin límite'}${set.pen?`, cada fallo resta ${set.pen===.5?'½':'⅓'}`:''}</p></div><button class="go" id="sim">Empezar</button>${open?`<div class="set">${Object.keys(OPC).map(seg).join('')}</div>`:''}<button class="aj" id="aj" aria-expanded="${open}">${open?'Ocultar ajustes':'Cambiar ajustes'}</button></section>
+ <h2>Practicar</h2><div class="rows">${mal?`<button data-tema="mal"><span><b>Mis fallos</b><span class="mut">${mal} ${mal===1?'pregunta':'preguntas'}</span></span><span></span><em aria-hidden="true">›</em></button>`:''}${pool('ex').length?fila('ex','Tipo examen'):''}${pool('calc').length?fila('calc','Ejercicios de cálculo'):''}${TEMAS.map(([t,x])=>fila(t,t+' · '+x)).join('')}</div>
  ${guarda?'':'<p class="mut" style="margin-top:20px">Este navegador no deja guardar el progreso.</p>'}</div>`;
 }
 const cls=i=>[i===S.i?'cur':'',S.f[i]?'fl':'',show(i)&&(S.end||S.a[i]!=null)?(good(i)?'ok':S.a[i]==null?'':'ko'):S.a[i]!=null?'ans':''].join(' ').trim();
