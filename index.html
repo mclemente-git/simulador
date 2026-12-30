@@ -124,10 +124,10 @@ dialog h2{font-size:22px}dialog p{margin:8px 0 20px}
 <script>
 // Cada asignatura tiene sus temas, sus preguntas y su propio progreso
 const ASIG={
- do:{sig:'DO',nom:'Dirección de Operaciones',sub:'preguntas de PMP, MRP y programación',key:'do-simulador-v2',
+ do:{sig:'DO',nom:'Dirección de Operaciones',sub:'preguntas de PMP, MRP y programación',key:'do-simulador-v2',n:30,
   temas:[['5','Plan maestro (PMP)'],['6','MRP y CRP'],['7.1','Una máquina'],['7.2','Paralelo y flujo'],['7.3','Taller de trabajo']],
   filtro:[['all','Todo'],['ex','Tipo examen'],['5','Tema 5'],['6','Tema 6'],['7','Tema 7']]},
- tqi:{sig:'TQI',nom:'Tecnología Química Industrial',sub:'preguntas de absorción, extracción, destilación y membranas',key:'tqi-simulador-v1',
+ tqi:{sig:'TQI',nom:'Tecnología Química Industrial',sub:'preguntas de absorción, extracción, destilación y membranas',key:'tqi-simulador-v1',n:15,
   temas:[['7','Absorción'],['8','Extracción'],['9','Destilación'],['10','Membranas']],
   filtro:[['all','Todo'],['7','Tema 7'],['8','Tema 8'],['9','Tema 9'],['10','Tema 10']]}
 };
@@ -142,7 +142,7 @@ const hex=a=>COLOR[AJ.color[a]]??COLOR.azul;
 const TANDA=20; // preguntas por práctica
 const OPC={
  tema:['Temario',[]],
- n:['Preguntas',[[10,'10'],[20,'20'],[30,'30'],[50,'50']]],
+ n:['Preguntas',[[10,'10'],[15,'15'],[20,'20'],[30,'30'],[50,'50']]],
  min:['Tiempo',[[0,'Sin límite'],[20,'20 min'],[40,'40 min'],[60,'60 min']]],
  pen:['Cada fallo',[[0,'No resta'],[1/3,'Resta ⅓'],[.5,'Resta ½']]]
 };
@@ -155,7 +155,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{guarda=fal
 function cargar(a){
  A=AJ.asig=a;KEY=ASIG[a].key;TEMAS=ASIG[a].temas;OPC.tema[1]=ASIG[a].filtro;
  PREGUNTAS.splice(0,PREGUNTAS.length,...BANCO[a]);POR_ID=new Map(PREGUNTAS.map(q=>[q.id,q]));
- D={hist:{},set:{tema:'all',n:30,min:40,pen:1/3},S:null,v:2};
+ D={hist:{},set:{tema:'all',n:ASIG[a].n,min:40,pen:1/3},S:null,v:2};
  try{
   const x=JSON.parse(localStorage.getItem(KEY));
   if(x){D={...D,...x,set:{...D.set,...x.set},v:2};if(!x.v)D.set.pen=1/3} // antes venía sin penalización

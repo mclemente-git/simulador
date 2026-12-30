@@ -1,6 +1,6 @@
 # PoliTest
 
-Web para entrenar exámenes tipo test de Dirección de Operaciones y Tecnología Química Industrial (TQI): simulacro de 30 preguntas (cada fallo resta ⅓) o práctica por temas con corrección inmediata.
+Web para entrenar exámenes tipo test de Dirección de Operaciones y Tecnología Química Industrial (TQI): simulacro de 30 preguntas en Dirección de Operaciones y 15 en TQI (cada fallo resta ⅓) o práctica por temas con corrección inmediata.
 
 El botón de la derecha cambia de asignatura y permite elegir su color. El progreso de cada asignatura se guarda por separado en el navegador. Al practicar un tema salen 20 preguntas: primero las que no has hecho y luego las falladas.
 
@@ -54,6 +54,6 @@ Abre el archivo del tema y añade un bloque como este antes del `);` final. El b
 
 ## Añadir una asignatura
 
-En `index.html`, carga sus archivos de preguntas y guárdalos en `BANCO` como hace TQI. Después añade su entrada en `ASIG` (nombre, temas y clave de guardado) y su color inicial en `AJ.color`.
+En `index.html`, carga sus archivos de preguntas y guárdalos en `BANCO` como hace TQI. Después añade su entrada en `ASIG` (nombre, temas, preguntas del simulacro y clave de guardado) y su color inicial en `AJ.color`.
 
 El repositorio es público: escribe las preguntas con tus palabras y no subas diapositivas ni exámenes escaneados.
