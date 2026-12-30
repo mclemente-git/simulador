@@ -125,7 +125,8 @@ PREGUNTAS.push(
     "0,80"
   ],
   explicacion: "Y = y/(1 − y) = 0,20/0,80.",
-  fuente: "Tema 7 · diap. 8"
+  fuente: "Tema 7 · diap. 8",
+  calculo: true
 },
 {
   id: "tqi-7-010",
@@ -139,7 +140,8 @@ PREGUNTAS.push(
     "0,75"
   ],
   explicacion: "x = X/(1 + X) = 0,25/1,25.",
-  fuente: "Tema 7 · diap. 8"
+  fuente: "Tema 7 · diap. 8",
+  calculo: true
 },
 {
   id: "tqi-7-011",
@@ -167,7 +169,8 @@ PREGUNTAS.push(
     "370 mol/s"
   ],
   explicacion: "GS = G · (1 − y) = 500 · 0,65.",
-  fuente: "Tema 7 · diap. 7"
+  fuente: "Tema 7 · diap. 7",
+  calculo: true
 },
 {
   id: "tqi-7-013",
@@ -265,7 +268,8 @@ PREGUNTAS.push(
     "17,5"
   ],
   explicacion: "Entran 500 · 0,35 = 175 mol/s y se absorbe el 90 %.",
-  fuente: "Tema 7 · diap. 13"
+  fuente: "Tema 7 · diap. 13",
+  calculo: true
 },
 {
   id: "tqi-7-020",
@@ -279,7 +283,8 @@ PREGUNTAS.push(
     "0,158"
   ],
   explicacion: "x2 = 157,5/(2.000 + 157,5). El 0,079 es la razón X2, no la fracción.",
-  fuente: "Tema 7 · diap. 13"
+  fuente: "Tema 7 · diap. 13",
+  calculo: true
 },
 {
   id: "tqi-7-021",
@@ -293,7 +298,8 @@ PREGUNTAS.push(
     "0,950"
   ],
   explicacion: "y1 = 17,5/(325 + 17,5). Si divides solo entre 325 obtienes la razón Y1.",
-  fuente: "Tema 7 · diap. 13"
+  fuente: "Tema 7 · diap. 13",
+  calculo: true
 },
 {
   id: "tqi-7-022",
@@ -391,7 +397,8 @@ PREGUNTAS.push(
     "25"
   ],
   explicacion: "X2* = 0,20/40 = 0,005. La pendiente es (0,20 − 0,05)/0,005.",
-  fuente: "Tema 7 · diap. 20 y 22"
+  fuente: "Tema 7 · diap. 20 y 22",
+  calculo: true
 },
 {
   id: "tqi-7-029",
@@ -405,7 +412,8 @@ PREGUNTAS.push(
     "36 kmol/s"
   ],
   explicacion: "LS = 1,2 · 30 · 0,05.",
-  fuente: "Tema 7 · diap. 20 y 22"
+  fuente: "Tema 7 · diap. 20 y 22",
+  calculo: true
 },
 {
   id: "tqi-7-030",
@@ -447,7 +455,8 @@ PREGUNTAS.push(
     "0,0210"
   ],
   explicacion: "x2 = 7.500 · (0,026 − 0,005)/5.000. Es diluida y se pueden usar fracciones.",
-  fuente: "Tema 7 · diap. 24"
+  fuente: "Tema 7 · diap. 24",
+  calculo: true
 },
 {
   id: "tqi-7-033",
@@ -504,7 +513,8 @@ PREGUNTAS.push(
     "1.800 m"
   ],
   explicacion: "HG = G/(Kya · S) = 2/(40 · 0,1).",
-  fuente: "Tema 7 · diap. 26"
+  fuente: "Tema 7 · diap. 26",
+  calculo: true
 },
 {
   id: "tqi-7-037",
@@ -518,7 +528,8 @@ PREGUNTAS.push(
     "0,83"
   ],
   explicacion: "NG = (0,026 − 0,005)/0,006.",
-  fuente: "Tema 7 · diap. 27"
+  fuente: "Tema 7 · diap. 27",
+  calculo: true
 },
 {
   id: "tqi-7-038",
@@ -532,7 +543,8 @@ PREGUNTAS.push(
     "0,0028"
   ],
   explicacion: "(0,008 − 0,004)/ln 2 = 0,00577. Siempre queda algo por debajo de la media aritmética.",
-  fuente: "Tema 7 · diap. 27"
+  fuente: "Tema 7 · diap. 27",
+  calculo: true
 },
 {
   id: "tqi-7-039",
@@ -546,7 +558,8 @@ PREGUNTAS.push(
     "0,0005"
   ],
   explicacion: "x* = y/K = 0,002/0,5. El error típico es multiplicar.",
-  fuente: "Tema 7 · diap. 28 y 29"
+  fuente: "Tema 7 · diap. 28 y 29",
+  calculo: true
 },
 {
   id: "tqi-7-040",
@@ -561,5 +574,326 @@ PREGUNTAS.push(
   ],
   explicacion: "El control de emisiones de COV es el ejemplo de absorción.",
   fuente: "Tema 7 · diap. 33"
+},
+{
+  id: "tqi-7-041",
+  tema: "7",
+  subtema: "Tipo parcial",
+  pregunta: "¿Qué pasa si aumenta el coeficiente global Kya y lo demás no cambia?",
+  opciones: [
+    "La torre puede ser más baja",
+    "HG aumenta",
+    "NG disminuye",
+    "El área de relleno necesaria aumenta"
+  ],
+  explicacion: "HG = G/(Kya · S) baja, y con ella la altura. NG depende de la separación, no de Kya.",
+  fuente: "Tema 7 · diap. 26 · parcial de enero 2015",
+  examen: true
+},
+{
+  id: "tqi-7-042",
+  tema: "7",
+  subtema: "Tipo parcial",
+  pregunta: "Se pasa nitrógeno por un agua residual textil para arrastrar compuestos orgánicos volátiles. ¿Qué operación es?",
+  opciones: [
+    "Desorción",
+    "Absorción",
+    "Adsorción",
+    "Extracción líquido-líquido"
+  ],
+  explicacion: "El soluto pasa del líquido al gas.",
+  fuente: "Tema 7 · diap. 3 · parcial de enero 2015",
+  examen: true
+},
+{
+  id: "tqi-7-043",
+  tema: "7",
+  subtema: "Tipo parcial",
+  pregunta: "¿Para qué se pone relleno en una torre de absorción?",
+  opciones: [
+    "Para aumentar el área de contacto",
+    "Para favorecer la inundación",
+    "Para aumentar NG",
+    "Para calentar el líquido"
+  ],
+  explicacion: "Más área por volumen significa mayor Kya y menos altura.",
+  fuente: "Tema 7 · diap. 15 a 18 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-7-044",
+  tema: "7",
+  subtema: "Tipo parcial",
+  pregunta: "¿Qué operación se conoce como «stripping»?",
+  opciones: [
+    "Desorción",
+    "Adsorción",
+    "Lixiviación",
+    "Absorción"
+  ],
+  explicacion: "Uno o varios solutos pasan de un líquido a un gas en contacto con él.",
+  fuente: "Tema 7 · diap. 3 · parcial de enero 2021",
+  examen: true
+},
+{
+  id: "tqi-7-045",
+  tema: "7",
+  subtema: "Tipo parcial",
+  pregunta: "Quieres la menor altura de relleno en una torre de desorción. ¿Qué tamaño de anillo Pall eliges?",
+  datos: "Tamaño (mm)  Área (m²/m³)  Factor de empaque (m⁻¹)\n16  320  315\n25  209  176\n38  127  107\n90  59  51",
+  opciones: [
+    "16 mm",
+    "25 mm",
+    "38 mm",
+    "90 mm"
+  ],
+  explicacion: "El de mayor área específica. A cambio tiene más pérdida de presión.",
+  fuente: "Tema 7 · diap. 18 · parcial de enero 2021",
+  examen: true
+},
+{
+  id: "tqi-7-046",
+  tema: "7",
+  subtema: "Tipo parcial",
+  pregunta: "Un soluto A tiene estas composiciones en el seno de dos fases y en la interfase, donde hay equilibrio lineal y = K · x. ¿Qué ocurre?",
+  datos: "Fase  Seno  Interfase\n1 (y)  0,08  0,03\n2 (x)  0,01  0,05",
+  opciones: [
+    "A pasa de la fase 1 a la 2 y K < 1",
+    "A pasa de la fase 2 a la 1 y K > 1",
+    "A pasa de la fase 1 a la 2 y K > 1",
+    "No hay transferencia, porque x > y en la interfase"
+  ],
+  explicacion: "En cada fase A va de mayor a menor concentración: 0,08 → 0,03 y 0,05 → 0,01. K = 0,03/0,05 = 0,6.",
+  fuente: "Tema 7 · diap. 4 y 25 · parcial de enero 2021",
+  examen: true
+},
+{
+  id: "tqi-7-047",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Un gas tiene un 12 % molar de soluto. ¿Cuánto vale su razón molar Y?",
+  opciones: [
+    "0,136",
+    "0,107",
+    "0,120",
+    "0,880"
+  ],
+  explicacion: "Y = 0,12/(1 − 0,12).",
+  fuente: "Tema 7 · diap. 8",
+  calculo: true
+},
+{
+  id: "tqi-7-048",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Entran 200 mol/s de gas con un 10 % de soluto y se absorbe el 80 %. ¿Cuánto gas sale por cabeza?",
+  opciones: [
+    "184 mol/s",
+    "160 mol/s",
+    "180 mol/s",
+    "196 mol/s"
+  ],
+  explicacion: "Se absorben 0,8 · 20 = 16 mol/s. G1 = 200 − 16.",
+  fuente: "Tema 7 · diap. 6 y 13",
+  calculo: true
+},
+{
+  id: "tqi-7-049",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Un caudal de 800 mol/s de agua pura absorbe 16 mol/s de soluto. ¿Qué fracción molar tiene el líquido de salida?",
+  opciones: [
+    "0,0196",
+    "0,0200",
+    "0,0204",
+    "0,0160"
+  ],
+  explicacion: "x2 = 16/(800 + 16). El 0,0200 es la razón X2.",
+  fuente: "Tema 7 · diap. 6 y 13",
+  calculo: true
+},
+{
+  id: "tqi-7-050",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Calcula X2 si el líquido entra puro.",
+  datos: "GS (mol/s)  LS (mol/s)  Y2  Y1\n100  400  0,25  0,05",
+  opciones: [
+    "0,050",
+    "0,020",
+    "0,200",
+    "0,063"
+  ],
+  explicacion: "X2 = GS · (Y2 − Y1)/LS = 100 · 0,20/400.",
+  fuente: "Tema 7 · diap. 11",
+  calculo: true
+},
+{
+  id: "tqi-7-051",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "En cabeza, Y1 = 0,02 y X1 = 0. La pendiente LS/GS es 2. ¿Cuánto vale Y en el punto de la torre donde X = 0,03?",
+  opciones: [
+    "0,08",
+    "0,06",
+    "0,035",
+    "0,04"
+  ],
+  explicacion: "Y = Y1 + (LS/GS) · (X − X1) = 0,02 + 2 · 0,03.",
+  fuente: "Tema 7 · diap. 11",
+  calculo: true
+},
+{
+  id: "tqi-7-052",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Un gas entra con un 10 % molar de soluto y sale con un 1 %. El líquido entra puro y el equilibrio es Y = 2X. ¿Cuánto vale (LS/GS) mínima?",
+  opciones: [
+    "1,82",
+    "2,00",
+    "1,80",
+    "2,20"
+  ],
+  explicacion: "En razones, Y2 = 0,1111 e Y1 = 0,0101. X2* = 0,0556 y la pendiente es 0,1010/0,0556.",
+  fuente: "Tema 7 · diap. 20 y 22",
+  calculo: true
+},
+{
+  id: "tqi-7-053",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "La pendiente mínima es 2 y se trabaja con 1,5 veces ese valor. El gas pasa de Y2 = 0,10 a Y1 = 0,02 con líquido puro. ¿Cuánto vale X2?",
+  opciones: [
+    "0,0267",
+    "0,0400",
+    "0,0333",
+    "0,0600"
+  ],
+  explicacion: "X2 = (0,10 − 0,02)/(1,5 · 2).",
+  fuente: "Tema 7 · diap. 20 y 22",
+  calculo: true
+},
+{
+  id: "tqi-7-054",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "En una desorción, X1 = 0,10, X2 = 0,02 y el gas entra puro. El equilibrio es Y = 0,8X. ¿Cuánto vale (LS/GS) máxima?",
+  opciones: [
+    "1,0",
+    "0,8",
+    "1,25",
+    "0,2"
+  ],
+  explicacion: "Y1* = 0,8 · 0,10 = 0,08. La pendiente es 0,08/(0,10 − 0,02).",
+  fuente: "Tema 7 · diap. 21",
+  calculo: true
+},
+{
+  id: "tqi-7-055",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "En una desorción, LS = 50 mol/s y (LS/GS) máxima = 1. Se usa 1,25 veces el gas mínimo. ¿Cuánto vale GS?",
+  opciones: [
+    "62,5 mol/s",
+    "40 mol/s",
+    "50 mol/s",
+    "75 mol/s"
+  ],
+  explicacion: "GS mínimo = 50/1 = 50 mol/s, y se multiplica por 1,25.",
+  fuente: "Tema 7 · diap. 21",
+  calculo: true
+},
+{
+  id: "tqi-7-056",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Calcula la media logarítmica ΔyL. El equilibrio es y = 0,5x.",
+  datos: "Extremo  y  x\nCabeza  0,004  0\nFondo  0,020  0,020",
+  opciones: [
+    "0,0065",
+    "0,0070",
+    "0,0100",
+    "0,0024"
+  ],
+  explicacion: "Las diferencias son 0,004 − 0 y 0,020 − 0,010. ΔyL = (0,010 − 0,004)/ln(0,010/0,004).",
+  fuente: "Tema 7 · diap. 27",
+  calculo: true
+},
+{
+  id: "tqi-7-057",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Una torre tiene HG = 0,6 m. El gas pasa de y = 0,020 a 0,004 y ΔyL = 0,0064. ¿Qué altura de relleno hace falta?",
+  opciones: [
+    "1,5 m",
+    "2,5 m",
+    "0,24 m",
+    "4,2 m"
+  ],
+  explicacion: "NG = 0,016/0,0064 = 2,5. Z = 0,6 · 2,5.",
+  fuente: "Tema 7 · diap. 26 y 27",
+  calculo: true
+},
+{
+  id: "tqi-7-058",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Una torre de 2 m de relleno y 0,15 m² de sección trabaja con G = 3 mol/s y NG = 4. ¿Cuánto vale Kya?",
+  opciones: [
+    "40 mol/(m³·s)",
+    "10 mol/(m³·s)",
+    "80 mol/(m³·s)",
+    "0,9 mol/(m³·s)"
+  ],
+  explicacion: "HG = 2/4 = 0,5 m. Kya = 3/(0,5 · 0,15).",
+  fuente: "Tema 7 · diap. 26",
+  calculo: true
+},
+{
+  id: "tqi-7-059",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Calcula HG. Fíjate en las unidades.",
+  datos: "G (mol/h)  Kya (mol/(m³·s))  Diámetro (m)\n1.800  25  0,5",
+  opciones: [
+    "0,10 m",
+    "367 m",
+    "0,025 m",
+    "0,41 m"
+  ],
+  explicacion: "G = 0,5 mol/s y S = π · 0,5²/4 = 0,196 m². HG = 0,5/(25 · 0,196).",
+  fuente: "Tema 7 · diap. 26 y 30",
+  calculo: true
+},
+{
+  id: "tqi-7-060",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Calcula la altura de una torre de desorción con ΔxL = 0,0015.",
+  datos: "L (mol/s)  Kxa (mol/(m³·s))  S (m²)  x1  x2\n6  20  1,5  0,008  0,002",
+  opciones: [
+    "0,8 m",
+    "0,2 m",
+    "4,0 m",
+    "1,2 m"
+  ],
+  explicacion: "HL = 6/(20 · 1,5) = 0,2 m. NL = 0,006/0,0015 = 4.",
+  fuente: "Tema 7 · diap. 28 y 29",
+  calculo: true
+},
+{
+  id: "tqi-7-061",
+  tema: "7",
+  subtema: "Ejercicios de cálculo",
+  pregunta: "Un soluto tiene una presión de vapor de 0,6 atm y la torre trabaja a 1,2 atm. Según Raoult, ¿qué y está en equilibrio con x = 0,010?",
+  opciones: [
+    "0,005",
+    "0,020",
+    "0,0072",
+    "0,010"
+  ],
+  explicacion: "y = x · Pvapor/P = 0,010 · 0,6/1,2.",
+  fuente: "Tema 7 · diap. 4 y 31",
+  calculo: true
 }
 );

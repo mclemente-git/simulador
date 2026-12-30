@@ -209,7 +209,8 @@ PREGUNTAS.push(
     "101 kg"
   ],
   explicacion: "RS es solo el inerte: 100 · (1 − 0,01).",
-  fuente: "Tema 8 · diap. 21 y 22"
+  fuente: "Tema 8 · diap. 21 y 22",
+  calculo: true
 },
 {
   id: "tqi-8-016",
@@ -265,7 +266,8 @@ PREGUNTAS.push(
     "75 %"
   ],
   explicacion: "X1/X0 = 1/(1 + 2 · 1) = 1/3, que es lo que queda en el refinado.",
-  fuente: "Tema 8 · diap. 22 y 23"
+  fuente: "Tema 8 · diap. 22 y 23",
+  calculo: true
 },
 {
   id: "tqi-8-020",
@@ -280,7 +282,8 @@ PREGUNTAS.push(
     "0,025"
   ],
   explicacion: "X1 = X0/(1 + K · ES/RS) = 0,10/(1 + 1 · 200/50) = 0,10/5.",
-  fuente: "Tema 8 · diap. 22 y 23"
+  fuente: "Tema 8 · diap. 22 y 23",
+  calculo: true
 },
 {
   id: "tqi-8-021",
@@ -336,7 +339,8 @@ PREGUNTAS.push(
     "75 %"
   ],
   explicacion: "Queda 0,5³ = 0,125. Los porcentajes de cada etapa no se suman.",
-  fuente: "Tema 8 · diap. 24 y 25"
+  fuente: "Tema 8 · diap. 24 y 25",
+  calculo: true
 },
 {
   id: "tqi-8-025",
@@ -350,7 +354,8 @@ PREGUNTAS.push(
     "0,010"
   ],
   explicacion: "Cada etapa divide X entre 1 + 1 · 100/100 = 2.",
-  fuente: "Tema 8 · diap. 24 y 25"
+  fuente: "Tema 8 · diap. 24 y 25",
+  calculo: true
 },
 {
   id: "tqi-8-026",
@@ -504,7 +509,8 @@ PREGUNTAS.push(
     "X0 = 1 y N0 = 0,75"
   ],
   explicacion: "Sin el sólido solo hay aceite, así que X0 = 1. N0 = 75/25.",
-  fuente: "Tema 8 · diap. 43"
+  fuente: "Tema 8 · diap. 43",
+  calculo: true
 },
 {
   id: "tqi-8-037",
@@ -546,7 +552,8 @@ PREGUNTAS.push(
     "0,80"
   ],
   explicacion: "Y1 = zM = 20/(20 + 80).",
-  fuente: "Tema 8 · diap. 46 a 49"
+  fuente: "Tema 8 · diap. 46 a 49",
+  calculo: true
 },
 {
   id: "tqi-8-040",
@@ -560,6 +567,386 @@ PREGUNTAS.push(
     "24 kg"
   ],
   explicacion: "R1 = kg de sólido/N1 = 60/1,5.",
-  fuente: "Tema 8 · diap. 43 y 49"
+  fuente: "Tema 8 · diap. 43 y 49",
+  calculo: true
+},
+{
+  id: "tqi-8-041",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "Se extrae titanio de 200 kg de un mineral con un 40 % en peso de titanio. El resto es sólido inerte. ¿Cuánto valen N y X de partida en base libre de sólido?",
+  opciones: [
+    "N = 1,5 y X = 1",
+    "N = 2,5 y X = 1",
+    "N = 1,5 y X = 0,4",
+    "N = 0,67 y X = 1"
+  ],
+  explicacion: "N = 120/80 = 1,5. Sin contar el sólido solo hay titanio, así que X = 1.",
+  fuente: "Tema 8 · diap. 43 · parcial de enero 2015",
+  calculo: true,
+  examen: true
+},
+{
+  id: "tqi-8-042",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "¿Qué tipo de proceso es PUREX?",
+  opciones: [
+    "Extracción líquido-líquido",
+    "Intercambio iónico",
+    "Extracción sólido-líquido",
+    "Destilación flash"
+  ],
+  explicacion: "Recupera el uranio del combustible nuclear gastado con un disolvente orgánico.",
+  fuente: "Tema 8 · diap. 28 y 29 · parcial de enero 2015",
+  examen: true
+},
+{
+  id: "tqi-8-043",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "Una extracción de una etapa se cambia a tres etapas en flujo cruzado. ¿Qué se consigue?",
+  opciones: [
+    "Más rendimiento con el mismo disolvente, o el mismo con menos",
+    "Más rendimiento, pero solo si se usa más disolvente total",
+    "El mismo rendimiento con la misma cantidad de disolvente",
+    "Menos rendimiento, pero con un extracto más puro"
+  ],
+  explicacion: "Repartir el disolvente en varias etapas lo aprovecha mejor.",
+  fuente: "Tema 8 · diap. 24 a 26 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-8-044",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "Un agua residual lleva un 8 % de fenol. ¿Qué secuencia recupera más fenol?",
+  opciones: [
+    "Extracción L-L, desorción del refinado y destilación del extracto",
+    "Extracción L-L y destilación del extracto, sin tratar el refinado",
+    "Extracción L-L y adsorción del extracto",
+    "Destilación del agua y extracción S-L del residuo"
+  ],
+  explicacion: "La destilación separa el fenol del disolvente. La desorción con vapor trata el refinado y recupera lo que arrastra.",
+  fuente: "Tema 8 · diap. 30 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-8-045",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "El etanol y el acetato de etilo hierven casi a la misma temperatura. ¿Qué operación es más adecuada para separarlos?",
+  opciones: [
+    "Extracción líquido-líquido",
+    "Destilación flash",
+    "Rectificación con poco reflujo",
+    "Microfiltración"
+  ],
+  explicacion: "Con puntos de ebullición tan próximos, la volatilidad relativa es casi 1 y destilar cuesta mucho.",
+  fuente: "Tema 8 · diap. 12 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-8-046",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "En una extracción en equicorriente, ¿qué limita el rendimiento?",
+  opciones: [
+    "El equilibrio",
+    "La pendiente positiva de la línea de operación",
+    "El número de platos",
+    "El reflujo"
+  ],
+  explicacion: "Como mucho, la salida llega a la curva de equilibrio. La pendiente es negativa, −RS/ES.",
+  fuente: "Tema 8 · diap. 23 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-8-047",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "¿Cuál es el balance de soluto de una etapa de extracción líquido-líquido?",
+  opciones: [
+    "RS · (X0 − X1) = ES · (Y1 − Y0)",
+    "RS · (x0 − x1) = ES · (y1 − y0)",
+    "RS · (X1 − X0) = ES · (Y1 − Y0)",
+    "R0 · (X0 − X1) = E0 · (Y1 − Y0)"
+  ],
+  explicacion: "Lo que pierde el refinado lo gana el extracto. Los inertes van con razones, en mayúscula.",
+  fuente: "Tema 8 · diap. 21 a 23 · parcial de enero 2021",
+  examen: true
+},
+{
+  id: "tqi-8-048",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "En los balances de extracción sólido-líquido, ¿qué es X en el alimento?",
+  opciones: [
+    "kg A/(kg A + kg B)",
+    "kg A/(kg A + kg B + kg C)",
+    "kg A/kg B",
+    "kg A/kg C"
+  ],
+  explicacion: "Es una fracción másica en base libre de sólido. El inerte C se cuenta aparte, en N.",
+  fuente: "Tema 8 · diap. 43 · parcial de enero 2021",
+  examen: true
+},
+{
+  id: "tqi-8-049",
+  tema: "8",
+  subtema: "Tipo parcial",
+  pregunta: "Se tratan 100 kg de alimento con un 10 % de soluto y salen 150 kg de extracto con el 61 % de ese soluto. ¿Qué porcentaje en peso de soluto tiene el extracto?",
+  opciones: [
+    "4,07 %",
+    "6,10 %",
+    "6,67 %",
+    "4,35 %"
+  ],
+  explicacion: "El extracto lleva 0,61 · 10 = 6,1 kg de soluto en 150 kg.",
+  fuente: "Tema 8 · diap. 21 y 22 · parcial de enero 2021",
+  calculo: true,
+  examen: true
+},
+{
+  id: "tqi-8-050",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "Un alimento tiene un 5 % en masa de soluto. ¿Cuánto vale la razón X0?",
+  opciones: [
+    "0,0526",
+    "0,0500",
+    "0,0476",
+    "0,0950"
+  ],
+  explicacion: "X0 = 5/95.",
+  fuente: "Tema 8 · diap. 9 y 22",
+  calculo: true
+},
+{
+  id: "tqi-8-051",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "En una etapa ideal con disolvente puro, K = 2 y RS = 100 kg. ¿Cuánto disolvente hace falta para que X1 sea un tercio de X0?",
+  opciones: [
+    "100 kg",
+    "150 kg",
+    "200 kg",
+    "67 kg"
+  ],
+  explicacion: "1 + 2 · ES/100 = 3, así que ES = 100 kg.",
+  fuente: "Tema 8 · diap. 22 y 23",
+  calculo: true
+},
+{
+  id: "tqi-8-052",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "Calcula Y1 en una etapa con disolvente puro.",
+  datos: "RS (kg)  ES (kg)  X0  X1\n100  150  0,10  0,04",
+  opciones: [
+    "0,040",
+    "0,060",
+    "0,067",
+    "0,090"
+  ],
+  explicacion: "Y1 = RS · (X0 − X1)/ES = 100 · 0,06/150.",
+  fuente: "Tema 8 · diap. 22 y 23",
+  calculo: true
+},
+{
+  id: "tqi-8-053",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "Una etapa ideal con disolvente puro tiene K = 1,5 y ES/RS = 0,8. ¿Qué porcentaje de soluto se extrae?",
+  opciones: [
+    "54,5 %",
+    "45,5 %",
+    "120 %",
+    "80,0 %"
+  ],
+  explicacion: "X1/X0 = 1/(1 + 1,5 · 0,8) = 0,455. El resto se ha extraído.",
+  fuente: "Tema 8 · diap. 22 y 23",
+  calculo: true
+},
+{
+  id: "tqi-8-054",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "Tres etapas ideales en flujo cruzado usan 50 kg de disolvente puro cada una. K = 0,8 y RS = 100 kg. ¿Qué porcentaje se extrae en total?",
+  opciones: [
+    "63,6 %",
+    "54,5 %",
+    "85,7 %",
+    "28,6 %"
+  ],
+  explicacion: "Cada etapa divide X entre 1,4. Queda 1/1,4³ = 0,364.",
+  fuente: "Tema 8 · diap. 24 a 26",
+  calculo: true
+},
+{
+  id: "tqi-8-055",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "Tienes 200 kg de disolvente puro, RS = 100 kg y K = 1. ¿Qué porcentaje se extrae si lo repartes en dos etapas iguales de flujo cruzado?",
+  opciones: [
+    "75,0 %",
+    "66,7 %",
+    "50,0 %",
+    "88,9 %"
+  ],
+  explicacion: "Son 100 kg por etapa y cada una deja la mitad. Con una sola etapa de 200 kg se extrae el 66,7 %.",
+  fuente: "Tema 8 · diap. 24 a 26",
+  calculo: true
+},
+{
+  id: "tqi-8-056",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "Cada etapa de flujo cruzado deja en el refinado la mitad del soluto que le llega. ¿Cuántas etapas hacen falta para extraer al menos el 90 %?",
+  opciones: [
+    "4",
+    "3",
+    "2",
+    "5"
+  ],
+  explicacion: "Con tres etapas queda el 12,5 % y con cuatro el 6,25 %.",
+  fuente: "Tema 8 · diap. 24 y 25",
+  calculo: true
+},
+{
+  id: "tqi-8-057",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "200 kg de alimento con un 10 % de soluto se tratan en una etapa ideal con 120 kg de disolvente puro. K = 3. ¿Cuánto soluto queda en el refinado?",
+  opciones: [
+    "6,67 kg",
+    "13,33 kg",
+    "7,14 kg",
+    "5,00 kg"
+  ],
+  explicacion: "RS = 180 kg. Queda 20/(1 + 3 · 120/180) = 20/3.",
+  fuente: "Tema 8 · diap. 21 a 23",
+  calculo: true
+},
+{
+  id: "tqi-8-058",
+  tema: "8",
+  subtema: "Ejercicios de cálculo L-L",
+  pregunta: "El disolvente de una etapa ya lleva algo de soluto. ¿Cuánto vale Y1?",
+  datos: "RS (kg)  ES (kg)  X0  X1  Y0\n100  200  0,20  0,10  0,01",
+  opciones: [
+    "0,06",
+    "0,05",
+    "0,04",
+    "0,11"
+  ],
+  explicacion: "Y1 = Y0 + RS · (X0 − X1)/ES = 0,01 + 100 · 0,10/200.",
+  fuente: "Tema 8 · diap. 22 y 23",
+  calculo: true
+},
+{
+  id: "tqi-8-059",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "150 kg de semillas tienen un 20 % de aceite y nada de disolvente. ¿Cuánto vale N0?",
+  opciones: [
+    "4",
+    "0,25",
+    "5",
+    "0,8"
+  ],
+  explicacion: "Hay 30 kg de aceite y 120 kg de sólido. N0 = 120/30.",
+  fuente: "Tema 8 · diap. 43",
+  calculo: true
+},
+{
+  id: "tqi-8-060",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "200 kg de semillas con un 15 % de aceite se tratan con 120 kg de hexano puro. ¿Qué composición Y1 tiene el extracto en una etapa ideal?",
+  opciones: [
+    "0,200",
+    "0,094",
+    "0,250",
+    "0,150"
+  ],
+  explicacion: "Hay 30 kg de aceite y 120 kg de hexano. Y1 = zM = 30/150.",
+  fuente: "Tema 8 · diap. 46 a 49",
+  calculo: true
+},
+{
+  id: "tqi-8-061",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "Se mezclan 170 kg de sólido inerte, 30 kg de aceite y 120 kg de hexano. ¿Cuánto vale NM?",
+  opciones: [
+    "1,13",
+    "0,53",
+    "5,67",
+    "1,42"
+  ],
+  explicacion: "NM = 170/(30 + 120).",
+  fuente: "Tema 8 · diap. 46",
+  calculo: true
+},
+{
+  id: "tqi-8-062",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "En una etapa sólido-líquido hay 150 kg de disolución y 170 kg de sólido. El refinado sale con N1 = 2 y el extracto sale clarificado. ¿Cuánto extracto se obtiene?",
+  opciones: [
+    "65 kg",
+    "85 kg",
+    "150 kg",
+    "20 kg"
+  ],
+  explicacion: "El refinado retiene 170/2 = 85 kg de disolución. El extracto es 150 − 85.",
+  fuente: "Tema 8 · diap. 46 a 49",
+  calculo: true
+},
+{
+  id: "tqi-8-063",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "Unas semillas aportan 30 kg de aceite. En una etapa se obtienen 65 kg de extracto con Y1 = 0,20. ¿Qué porcentaje del aceite se recupera?",
+  opciones: [
+    "43,3 %",
+    "20,0 %",
+    "56,7 %",
+    "46,2 %"
+  ],
+  explicacion: "El extracto lleva 65 · 0,20 = 13 kg de aceite, y 13/30 = 0,433.",
+  fuente: "Tema 8 · diap. 46 a 50",
+  calculo: true
+},
+{
+  id: "tqi-8-064",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "Unas semillas aportan 25 kg de aceite. ¿Cuánto hexano puro hay que añadir para que la disolución final tenga un 10 % de aceite?",
+  opciones: [
+    "225 kg",
+    "250 kg",
+    "100 kg",
+    "275 kg"
+  ],
+  explicacion: "La disolución debe pesar 25/0,10 = 250 kg, y 25 ya son aceite.",
+  fuente: "Tema 8 · diap. 46 a 49",
+  calculo: true
+},
+{
+  id: "tqi-8-065",
+  tema: "8",
+  subtema: "Ejercicios de cálculo S-L",
+  pregunta: "El refinado de una lixiviación tiene 80 kg de sólido y N1 = 1,6. ¿Cuánto pesa en total?",
+  opciones: [
+    "130 kg",
+    "50 kg",
+    "128 kg",
+    "208 kg"
+  ],
+  explicacion: "Retiene 80/1,6 = 50 kg de disolución, y hay que sumar los 80 kg de sólido.",
+  fuente: "Tema 8 · diap. 43 a 50",
+  calculo: true
 }
 );

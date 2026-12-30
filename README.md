@@ -24,10 +24,10 @@ También funciona sin conexión: descarga el repositorio y abre `index.html`.
 
 | Tema | Preguntas | Archivo |
 |---|---|---|
-| 7 · Absorción | 40 | [tqi-7.js](preguntas/tqi-7.js) |
-| 8 · Extracción | 40 | [tqi-8.js](preguntas/tqi-8.js) |
-| 9 · Destilación | 40 | [tqi-9.js](preguntas/tqi-9.js) |
-| 10 · Membranas | 40 | [tqi-10.js](preguntas/tqi-10.js) |
+| 7 · Absorción | 61 | [tqi-7.js](preguntas/tqi-7.js) |
+| 8 · Extracción | 65 | [tqi-8.js](preguntas/tqi-8.js) |
+| 9 · Destilación | 62 | [tqi-9.js](preguntas/tqi-9.js) |
+| 10 · Membranas | 57 | [tqi-10.js](preguntas/tqi-10.js) |
 
 ## Añadir una pregunta
 
@@ -50,6 +50,7 @@ Abre el archivo del tema y añade un bloque como este antes del `);` final. El b
 - **La primera opción es siempre la correcta.** La web las baraja.
 - El `id` no se puede repetir. Los de TQI empiezan por `tqi-`.
 - `datos` y `examen` son opcionales. Si separas las columnas con dos espacios o más, `datos` sale como tabla. `examen: true` la incluye en «Tipo examen».
+- `calculo: true` marca los ejercicios de cálculo. En TQI ocupan la mitad del simulacro.
 - Procura que la correcta no sea siempre la más larga.
 
 ## Añadir una asignatura

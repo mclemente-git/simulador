@@ -139,7 +139,8 @@ PREGUNTAS.push(
     "2,1"
   ],
   explicacion: "α = PVA/PVB = 1,5/0,6.",
-  fuente: "Tema 9 · diap. 7"
+  fuente: "Tema 9 · diap. 7",
+  calculo: true
 },
 {
   id: "tqi-9-011",
@@ -167,7 +168,8 @@ PREGUNTAS.push(
     "1,50"
   ],
   explicacion: "y = 3 · 0,5/(1 + 2 · 0,5) = 1,5/2.",
-  fuente: "Tema 9 · diap. 7"
+  fuente: "Tema 9 · diap. 7",
+  calculo: true
 },
 {
   id: "tqi-9-013",
@@ -181,7 +183,8 @@ PREGUNTAS.push(
     "1,5"
   ],
   explicacion: "α = (0,6/0,4)/(0,3/0,7) = 1,5/0,4286.",
-  fuente: "Tema 9 · diap. 7"
+  fuente: "Tema 9 · diap. 7",
+  calculo: true
 },
 {
   id: "tqi-9-014",
@@ -237,7 +240,8 @@ PREGUNTAS.push(
     "0,48"
   ],
   explicacion: "x = (100 · 0,40 − 50 · 0,52)/50 = 14/50.",
-  fuente: "Tema 9 · diap. 10"
+  fuente: "Tema 9 · diap. 10",
+  calculo: true
 },
 {
   id: "tqi-9-018",
@@ -251,7 +255,8 @@ PREGUNTAS.push(
     "25 %"
   ],
   explicacion: "V/F = (zF − x)/(y − x) = 0,10/0,20.",
-  fuente: "Tema 9 · diap. 10"
+  fuente: "Tema 9 · diap. 10",
+  calculo: true
 },
 {
   id: "tqi-9-019",
@@ -419,7 +424,8 @@ PREGUNTAS.push(
     "55 mol/s"
   ],
   explicacion: "D = F · (zF − xW)/(xD − xW) = 100 · 0,40/0,80.",
-  fuente: "Tema 9 · diap. 20"
+  fuente: "Tema 9 · diap. 20",
+  calculo: true
 },
 {
   id: "tqi-9-031",
@@ -433,7 +439,8 @@ PREGUNTAS.push(
     "xW = 0,05"
   ],
   explicacion: "La recuperación indica qué parte del benceno sale por cabeza. No es la pureza.",
-  fuente: "Tema 9 · diap. 20 y 23"
+  fuente: "Tema 9 · diap. 20 y 23",
+  calculo: true
 },
 {
   id: "tqi-9-032",
@@ -447,7 +454,8 @@ PREGUNTAS.push(
     "30 mol/s"
   ],
   explicacion: "xW = 0,05 de benceno, así que W = 0,6/0,05.",
-  fuente: "Tema 9 · diap. 20 y 23"
+  fuente: "Tema 9 · diap. 20 y 23",
+  calculo: true
 },
 {
   id: "tqi-9-033",
@@ -489,7 +497,8 @@ PREGUNTAS.push(
     "10 mol/s"
   ],
   explicacion: "V1 = (R + 1) · D.",
-  fuente: "Tema 9 · diap. 21"
+  fuente: "Tema 9 · diap. 21",
+  calculo: true
 },
 {
   id: "tqi-9-036",
@@ -504,7 +513,8 @@ PREGUNTAS.push(
     "400 kW"
   ],
   explicacion: "QC = (R + 1) · D · (hV − hD) = 4 · 10 · 30.",
-  fuente: "Tema 9 · diap. 21"
+  fuente: "Tema 9 · diap. 21",
+  calculo: true
 },
 {
   id: "tqi-9-037",
@@ -561,5 +571,341 @@ PREGUNTAS.push(
   ],
   explicacion: "El gris emite el CO2 y el verde sale de electrólisis renovable.",
   fuente: "Tema 9 · diap. 28 a 30"
+},
+{
+  id: "tqi-9-041",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "¿Qué recorrido sigue el crudo después de la desalación?",
+  opciones: [
+    "Destilación atmosférica y después a vacío",
+    "Destilación a vacío y después atmosférica",
+    "Craqueo catalítico y después destilación atmosférica",
+    "Hidrotratamiento y después craqueo"
+  ],
+  explicacion: "El residuo de la columna atmosférica alimenta la de vacío.",
+  fuente: "Tema 9 · diap. 24 y 25 · parcial de enero 2015",
+  examen: true
+},
+{
+  id: "tqi-9-042",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "En una columna de destilación continua, ¿qué es el reflujo?",
+  opciones: [
+    "Condensado de cabeza que vuelve a la columna como líquido",
+    "Vapor de cabeza que vuelve al fondo de la columna",
+    "Líquido del fondo que vuelve al calderín",
+    "Vapor que genera el calderín"
+  ],
+  explicacion: "El vapor de cabeza se condensa y una parte baja de nuevo por la columna.",
+  fuente: "Tema 9 · diap. 18 y 19 · parcial de enero 2015",
+  examen: true
+},
+{
+  id: "tqi-9-043",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "¿Cuáles son las fracciones más ligeras de una refinería?",
+  opciones: [
+    "GLP y naftas",
+    "Gasóleos y naftas",
+    "Naftas y parafinas",
+    "Queroseno y diésel"
+  ],
+  explicacion: "Son las más volátiles y salen por la parte alta de la columna atmosférica.",
+  fuente: "Tema 9 · diap. 25 a 27 · parcial de enero 2015",
+  examen: true
+},
+{
+  id: "tqi-9-044",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "La volatilidad relativa de A respecto a B es 2. ¿Qué fracción de A tiene el vapor en equilibrio con un líquido con x = 0,25?",
+  opciones: [
+    "0,40",
+    "0,50",
+    "0,14",
+    "0,33"
+  ],
+  explicacion: "y = 2 · 0,25/(1 + 0,25) = 0,5/1,25.",
+  fuente: "Tema 9 · diap. 7 · parcial de diciembre 2015",
+  calculo: true,
+  examen: true
+},
+{
+  id: "tqi-9-045",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "Se destila una mezcla de agua y acetona con x = 0,5. La acetona hierve a 56 ºC. ¿En qué se enriquece el condensado?",
+  opciones: [
+    "En acetona",
+    "En agua",
+    "En los dos por igual",
+    "En ninguno, porque x = 0,5"
+  ],
+  explicacion: "El vapor lleva más del componente más volátil, y al condensarlo se conserva su composición.",
+  fuente: "Tema 9 · diap. 5 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-9-046",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "Ordena estas fracciones del petróleo de menor a mayor volatilidad.",
+  opciones: [
+    "Asfaltos, aceites, diésel, gasolina, GLP",
+    "Asfaltos, aceites, GLP, diésel, gasolina",
+    "Aceites, asfaltos, gasolina, diésel, GLP",
+    "GLP, gasolina, diésel, aceites, asfaltos"
+  ],
+  explicacion: "Los asfaltos quedan en el fondo de la columna de vacío. Los GLP salen por la cabeza de la atmosférica.",
+  fuente: "Tema 9 · diap. 25 a 27 · parcial de diciembre 2015",
+  examen: true
+},
+{
+  id: "tqi-9-047",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "¿Qué valor debe tener la volatilidad relativa para poder separar dos componentes por destilación?",
+  opciones: [
+    "Mayor que 1",
+    "Igual a 1",
+    "Igual a 0",
+    "Cualquiera, si hay reflujo"
+  ],
+  explicacion: "Cuanto más se aleja de 1, más fácil es la separación.",
+  fuente: "Tema 9 · diap. 7 · parcial de enero 2021",
+  examen: true
+},
+{
+  id: "tqi-9-048",
+  tema: "9",
+  subtema: "Tipo parcial",
+  pregunta: "Un vapor con y = 0,40 condensa por completo. El líquido se vuelve a vaporizar en parte. Según la tabla de equilibrio, ¿qué fracción del más volátil tiene el nuevo vapor?",
+  datos: "x  0,05  0,40  0,60\ny  0,40  0,85  0,92",
+  opciones: [
+    "0,85",
+    "0,40",
+    "0,05",
+    "0,92"
+  ],
+  explicacion: "El líquido condensado tiene x = 0,40. Su vapor en equilibrio tiene y = 0,85.",
+  fuente: "Tema 9 · diap. 5, 6 y 17 · parcial de enero 2021",
+  calculo: true,
+  examen: true
+},
+{
+  id: "tqi-9-049",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "Con α = 4 y x = 0,20, ¿cuánto vale y en equilibrio?",
+  opciones: [
+    "0,50",
+    "0,80",
+    "0,44",
+    "0,20"
+  ],
+  explicacion: "y = 4 · 0,2/(1 + 3 · 0,2) = 0,8/1,6.",
+  fuente: "Tema 9 · diap. 7",
+  calculo: true
+},
+{
+  id: "tqi-9-050",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "Con α = 2,5, ¿qué x está en equilibrio con un vapor con y = 0,50?",
+  opciones: [
+    "0,286",
+    "0,714",
+    "0,200",
+    "0,400"
+  ],
+  explicacion: "x = y/[α − (α − 1)y] = 0,5/(2,5 − 0,75).",
+  fuente: "Tema 9 · diap. 7",
+  calculo: true
+},
+{
+  id: "tqi-9-051",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "Una mezcla ideal está a 1 atm. La presión de vapor de A es 1,5 atm y x = 0,40. ¿Cuánto vale y?",
+  opciones: [
+    "0,60",
+    "0,27",
+    "0,40",
+    "0,90"
+  ],
+  explicacion: "Raoult: y = x · PVA/P = 0,40 · 1,5/1.",
+  fuente: "Tema 9 · diap. 7",
+  calculo: true
+},
+{
+  id: "tqi-9-052",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "En un flash se vaporiza el 40 % del alimento. zF = 0,50 y x = 0,38. ¿Cuánto vale y?",
+  opciones: [
+    "0,68",
+    "0,62",
+    "0,58",
+    "0,88"
+  ],
+  explicacion: "y = (0,50 − 0,60 · 0,38)/0,40 = 0,272/0,40.",
+  fuente: "Tema 9 · diap. 10",
+  calculo: true
+},
+{
+  id: "tqi-9-053",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "En un flash con zF = 0,50 se vaporiza la mitad del alimento y α = 4. ¿Cuánto valen x e y?",
+  opciones: [
+    "x = 0,33 e y = 0,67",
+    "x = 0,20 e y = 0,80",
+    "x = 0,50 e y = 0,80",
+    "x = 0,40 e y = 0,60"
+  ],
+  explicacion: "El balance da y = 1 − x. En equilibrio, (0,67/0,33)/(0,33/0,67) = 4.",
+  fuente: "Tema 9 · diap. 7, 10 y 11",
+  calculo: true
+},
+{
+  id: "tqi-9-054",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "Un flash recibe 200 mol/s con zF = 0,30 y da 80 mol/s de vapor con y = 0,50. ¿Qué porcentaje del componente volátil sale en el vapor?",
+  opciones: [
+    "66,7 %",
+    "50,0 %",
+    "40,0 %",
+    "60,0 %"
+  ],
+  explicacion: "Entran 60 mol/s y salen 40 en el vapor.",
+  fuente: "Tema 9 · diap. 10",
+  calculo: true
+},
+{
+  id: "tqi-9-055",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "¿Qué entalpía tienen 10 mol de líquido a 95 ºC con Cp = 40 cal/(mol·K)? La referencia es 25 ºC.",
+  opciones: [
+    "28 kcal",
+    "38 kcal",
+    "2,8 kcal",
+    "10 kcal"
+  ],
+  explicacion: "H = 10 · 40 · (95 − 25) = 28.000 cal.",
+  fuente: "Tema 9 · diap. 10 y 11",
+  calculo: true
+},
+{
+  id: "tqi-9-056",
+  tema: "9",
+  subtema: "Ejercicios de equilibrio y flash",
+  pregunta: "¿Qué entalpía tienen 2 mol de vapor a 85 ºC? La referencia es 25 ºC.",
+  datos: "T (ºC)  Cp (cal/(mol·K))  λ (cal/mol)\n85  35  7.500",
+  opciones: [
+    "19.200 cal",
+    "4.200 cal",
+    "15.000 cal",
+    "11.700 cal"
+  ],
+  explicacion: "H = 2 · [35 · (85 − 25) + 7.500].",
+  fuente: "Tema 9 · diap. 10 y 11",
+  calculo: true
+},
+{
+  id: "tqi-9-057",
+  tema: "9",
+  subtema: "Ejercicios de rectificación",
+  pregunta: "Calcula el caudal de residuo W.",
+  datos: "F (mol/s)  zF  xD  xW\n50  0,40  0,95  0,05",
+  opciones: [
+    "30,6 mol/s",
+    "19,4 mol/s",
+    "25,0 mol/s",
+    "20,0 mol/s"
+  ],
+  explicacion: "D = 50 · (0,40 − 0,05)/(0,95 − 0,05) = 19,4 mol/s. W = 50 − 19,4.",
+  fuente: "Tema 9 · diap. 20",
+  calculo: true
+},
+{
+  id: "tqi-9-058",
+  tema: "9",
+  subtema: "Ejercicios de rectificación",
+  pregunta: "Una columna recibe 100 mol/s con zF = 0,40. Recupera en el destilado el 90 % del componente volátil y D = 38 mol/s. ¿Cuánto vale xD?",
+  opciones: [
+    "0,947",
+    "0,900",
+    "0,360",
+    "0,950"
+  ],
+  explicacion: "D · xD = 0,9 · 40 = 36 mol/s, y 36/38 = 0,947.",
+  fuente: "Tema 9 · diap. 20 y 23",
+  calculo: true
+},
+{
+  id: "tqi-9-059",
+  tema: "9",
+  subtema: "Ejercicios de rectificación",
+  pregunta: "Con D = 12 mol/s y R = 2,5, ¿cuánto líquido vuelve a la columna como reflujo?",
+  opciones: [
+    "30 mol/s",
+    "42 mol/s",
+    "4,8 mol/s",
+    "18 mol/s"
+  ],
+  explicacion: "L0 = R · D. El 42 es V1.",
+  fuente: "Tema 9 · diap. 19 y 21",
+  calculo: true
+},
+{
+  id: "tqi-9-060",
+  tema: "9",
+  subtema: "Ejercicios de rectificación",
+  pregunta: "Al condensador total llegan 60 mol/s de vapor y se obtienen 15 mol/s de destilado. ¿Cuánto vale R?",
+  opciones: [
+    "3",
+    "4",
+    "0,25",
+    "0,75"
+  ],
+  explicacion: "L0 = 60 − 15 = 45 mol/s. R = 45/15.",
+  fuente: "Tema 9 · diap. 19 y 21",
+  calculo: true
+},
+{
+  id: "tqi-9-061",
+  tema: "9",
+  subtema: "Ejercicios de rectificación",
+  pregunta: "Con estos datos en kW, ¿cuánto calor aporta el calderín?",
+  datos: "F · hF  D · hD  W · hW  QC\n450  200  300  1.500",
+  opciones: [
+    "1.550 kW",
+    "1.500 kW",
+    "2.450 kW",
+    "1.450 kW"
+  ],
+  explicacion: "QB = D · hD + W · hW + QC − F · hF = 200 + 300 + 1.500 − 450.",
+  fuente: "Tema 9 · diap. 20",
+  calculo: true
+},
+{
+  id: "tqi-9-062",
+  tema: "9",
+  subtema: "Ejercicios de rectificación",
+  pregunta: "El condensador es total, D = 10 mol/s, R = 2 y xD = 0,90. En kJ/mol, hL = 15,38 − 6,87x y hV = 60,90 − 13,16y. ¿Cuánto vale QC?",
+  opciones: [
+    "1.196 kW",
+    "399 kW",
+    "797 kW",
+    "1.472 kW"
+  ],
+  explicacion: "hV = 49,06 y hD = 9,20 kJ/mol. QC = 3 · 10 · 39,86.",
+  fuente: "Tema 9 · diap. 21 y 23",
+  calculo: true
 }
 );
