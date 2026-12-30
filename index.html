@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulador DO</title>
-<meta name="claude:search" content="Simulador de examen tipo test de Dirección de Operaciones: simulacros con tiempo y penalización, práctica por temas con la explicación al responder y progreso guardado en el navegador.">
+<title>PoliTest</title>
+<meta name="claude:search" content="PoliTest, simulador de examen tipo test de Dirección de Operaciones y Tecnología Química Industrial: selector de asignatura con color propio, simulacros con tiempo y penalización, práctica por temas con la explicación al responder y progreso guardado en el navegador.">
 <meta name="theme-color" content="#ffffff">
 <style>
 @font-face{font-family:Figtree;src:url(letra/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light;--ink:#16181d;--mut:#5d626c;--line:#e3e5e9;--ac:#0b5fff;--soft:#eaf1ff;--navy:#0c2a66;--ok:#17774a;--ok-soft:#e5f5ec;--ko:#b9261c;--ko-soft:#fdebe9}
+:root{color-scheme:light;--ink:#16181d;--mut:#5d626c;--line:#e3e5e9;--ac:#0b5fff;--soft:color-mix(in srgb,var(--ac) 9%,#fff);--navy:color-mix(in srgb,var(--ac) 42%,#0b1020);--ok:#17774a;--ok-soft:#e5f5ec;--ko:#b9261c;--ko-soft:#fdebe9}
 *{box-sizing:border-box;min-width:0}html{height:100%}[hidden]{display:none!important}
 body{margin:0;min-height:100%;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:17px/1.5 Figtree,Arial,sans-serif}
 button{font:inherit;color:inherit;min-height:44px;cursor:pointer;background:none;border:0;text-align:left;touch-action:manipulation}
@@ -23,17 +23,39 @@ h1,h2,p,ol{margin:0}h1,h2{line-height:1.12;text-wrap:balance}ol{padding:0;list-s
 .bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 
 /* Inicio */
-.home h1{font-size:clamp(32px,6vw,44px);font-weight:800;letter-spacing:-.02em}.home h1+p{margin-top:8px}
+.home h1{font-size:clamp(32px,6vw,44px);font-weight:800;letter-spacing:-.02em}.home h1+p{margin-top:8px;text-wrap:balance}
 .home>h2{font-size:23px;margin-bottom:10px}
 .pend{border:1.5px solid var(--ac);border-radius:14px;padding:16px 20px;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .sim{background:var(--ac);color:#fff;border-radius:18px;padding:24px 26px;margin:24px 0 34px;display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:center}
 .sim h2{font-size:27px}.sim .go{background:#fff;color:var(--ac);font-size:19px}
 .sim .aj{grid-column:1/-1;text-decoration:underline;text-underline-offset:4px;padding:0;width:max-content}
 .set{grid-column:1/-1;display:grid;gap:14px}.set p{font-weight:600;margin-bottom:6px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid #8db5ff;border-radius:8px;padding:6px 13px}.seg button:hover{border-color:#fff}.seg [aria-pressed=true]{background:#fff;color:var(--ac);border-color:#fff;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid color-mix(in srgb,var(--ac) 45%,#fff);border-radius:8px;padding:6px 13px}.seg button:hover{border-color:#fff}.seg [aria-pressed=true]{background:#fff;color:var(--ac);border-color:#fff;font-weight:700}
 .rows button{display:grid;grid-template-columns:1fr 110px 22px;gap:4px 18px;align-items:center;width:100%;padding:14px 4px;border-top:1px solid var(--line)}
 .rows button:hover{background:var(--soft)}
 .rows b{display:block;font-weight:600;font-size:18px}.rows span span{font-size:15px}.rows em{font-style:normal;font-size:24px;color:var(--mut)}
+
+/* Logo y primera apertura */
+.logo{display:block;overflow:visible}.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}.marca .logo{width:38px;height:38px;color:var(--ac)}
+#tel .ap .logo{width:clamp(130px,26vw,200px);height:clamp(130px,26vw,200px);margin-bottom:18px}#tel .ap strong{font-size:clamp(38px,8vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+/* Selector de asignatura */
+.cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+.asig{position:relative;flex:none}
+#asig{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;background:#fff}
+#asig:hover,#asig[aria-expanded=true]{border-color:var(--ac)}#asig span{font-weight:400;color:var(--mut)}
+#asig svg{width:12px;height:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#asig[aria-expanded=true] svg{transform:rotate(180deg)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:min(350px,calc(100vw - 40px));background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px #0c1a3a26}
+.menu button{display:grid;grid-template-columns:1fr 20px;gap:12px;align-items:center;width:100%;padding:11px 12px;border-radius:9px}
+.menu button:hover{background:var(--soft)}.menu b{display:block;line-height:1.3}.menu b+span{font-size:15px}
+.menu svg{width:18px;height:14px;fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.aj2{border-top:1px solid var(--line);margin-top:6px;padding:12px 12px 8px;display:grid;gap:12px}.aj2 p{font-weight:600;font-size:15px;margin-bottom:6px}
+.sw{display:flex;gap:4px}.menu .sw button{width:44px;padding:0;display:grid;grid-template-columns:auto;place-items:center;border-radius:50%}
+.sw i{width:28px;height:28px;border-radius:50%;background:var(--c)}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--c)}
+.pt{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:center}.pt>i{width:12px;height:36px;border-radius:6px;background:var(--c)}
+#tel{position:fixed;inset:0;z-index:50;display:flex;overflow:hidden;color:#fff}#tel i{flex:1;margin-right:-1px;background:color-mix(in srgb,var(--t),#000 calc(var(--i)*5%))}
+#tel p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;font-size:21px;font-weight:600}#tel p b{font-size:clamp(88px,20vw,190px);line-height:1;font-weight:900;letter-spacing:-.04em}
 
 /* Pregunta */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 28px}
@@ -58,7 +80,7 @@ h1,h2,p,ol{margin:0}h1,h2{line-height:1.12;text-wrap:balance}ol{padding:0;list-s
 #map{font-weight:600}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
 .map button{position:relative;text-align:center;border-radius:8px;border:1.5px solid var(--line);font-size:15px;background:#fff;color:var(--ink);padding:0}
-.map .ans{background:#cfe0ff;border-color:var(--ac)}.map .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.map .ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+.map .ans{background:color-mix(in srgb,var(--ac) 20%,#fff);border-color:var(--ac)}.map .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.map .ko{background:var(--ko);color:#fff;border-color:var(--ko)}
 .map .cur{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
 .map .fl::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ffb000;border:1px solid #fff}
 aside{display:none}
@@ -71,20 +93,21 @@ aside{display:none}
 dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100% - 32px));color:var(--ink)}dialog::backdrop{background:#0c1a3a99}
 dialog h2{font-size:22px}dialog p{margin:8px 0 20px}
 
-@media(max-width:520px){.sim{grid-template-columns:1fr}.rows button{grid-template-columns:1fr 60px 14px}.foot .go,.foot .sec{padding:10px 14px}}
+@media(max-width:520px){#asig span{display:none}.sim{grid-template-columns:1fr}.rows button{grid-template-columns:1fr 60px 14px}.foot .go,.foot .sec{padding:10px 14px}}
 /* En ordenador el reloj y el mapa van al lado */
 @media(min-width:900px){
  .lay{flex:1;display:grid;grid-template-columns:290px 1fr}
  aside{display:flex;flex-direction:column;gap:14px;background:var(--navy);color:#fff;padding:26px 20px;position:sticky;top:0;height:100vh;overflow-y:auto}
  aside h2{font-size:21px}.clock{font-size:36px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}aside .low{color:#ffb4ab!important}
  aside .map{grid-template-columns:repeat(5,1fr);padding:4px}aside .map .cur{outline-color:#ffb000}
- aside .sec{background:none;border-color:#7f97cd}aside .sec:hover{border-color:#fff}aside .link{color:#fff;align-self:center}
+ aside .sec{background:none;border-color:color-mix(in srgb,var(--ac) 40%,#fff)}aside .sec:hover{border-color:#fff}aside .link{color:#fff;align-self:center}
  .lay .main{display:flex;flex-direction:column}.lay .w{max-width:800px;padding-inline:40px}.lay .bar,.lay .top :is(#home,[data-clock]),#map,.sheet{display:none!important}
  .lay .top{margin:0 0 14px}.lay .foot>div{max-width:800px;padding-inline:40px}
 }
 @media(min-width:521px){.foot .go{min-width:150px}}
 </style></head><body>
 <main id="app"></main>
+<div id="tel" aria-hidden="true" hidden></div>
 <dialog id="dlg" aria-labelledby="dlg-t"><h2 id="dlg-t"></h2><p id="dlg-p"></p><div class="acts"><button class="go" id="dlg-si"></button><button class="sec" id="dlg-no">Volver</button></div></dialog>
 <script>const PREGUNTAS=[]</script>
 <script src="preguntas/tema-5.js"></script>
@@ -92,34 +115,97 @@ dialog h2{font-size:22px}dialog p{margin:8px 0 20px}
 <script src="preguntas/tema-7-1.js"></script>
 <script src="preguntas/tema-7-2.js"></script>
 <script src="preguntas/tema-7-3.js"></script>
+<script>const BANCO={do:PREGUNTAS.splice(0)}</script>
+<script src="preguntas/tqi-7.js"></script>
+<script src="preguntas/tqi-8.js"></script>
+<script src="preguntas/tqi-9.js"></script>
+<script src="preguntas/tqi-10.js"></script>
+<script>BANCO.tqi=PREGUNTAS.splice(0)</script>
 <script>
-const TEMAS=[['5','Plan maestro (PMP)'],['6','MRP y CRP'],['7.1','Una máquina'],['7.2','Paralelo y flujo'],['7.3','Taller de trabajo']];
+// Cada asignatura tiene sus temas, sus preguntas y su propio progreso
+const ASIG={
+ do:{sig:'DO',nom:'Dirección de Operaciones',sub:'preguntas de PMP, MRP y programación',key:'do-simulador-v2',n:30,
+  temas:[['5','Plan maestro (PMP)'],['6','MRP y CRP'],['7.1','Una máquina'],['7.2','Paralelo y flujo'],['7.3','Taller de trabajo']],
+  filtro:[['all','Todo'],['ex','Tipo examen'],['5','Tema 5'],['6','Tema 6'],['7','Tema 7']]},
+ tqi:{sig:'TQI',nom:'Tecnología Química Industrial',sub:'preguntas de absorción, extracción, destilación y membranas',key:'tqi-simulador-v1',n:15,
+  temas:[['7','Absorción'],['8','Extracción'],['9','Destilación'],['10','Membranas']],
+  filtro:[['all','Todo'],['7','Tema 7'],['8','Tema 8'],['9','Tema 9'],['10','Tema 10']]}
+};
+// Sin verde ni rojo: ya significan acierto y fallo
+const COLOR={azul:'#0b5fff',morado:'#7a2fe0',turquesa:'#00788a',rosa:'#c2186b',naranja:'#b84a00',grafito:'#3a4252'};
+let AJ={asig:'do',visto:false,color:{do:'azul',tqi:'morado'}};
+try{const x=JSON.parse(localStorage.getItem('simulador-ajustes'));if(x)AJ={...AJ,...x,color:{...AJ.color,...x.color}}}catch{}
+if(!ASIG[AJ.asig])AJ.asig='do';
+let A=AJ.asig;
+const guardaAj=()=>{try{localStorage.setItem('simulador-ajustes',JSON.stringify(AJ))}catch{}};
+const hex=a=>COLOR[AJ.color[a]]??COLOR.azul;
 const TANDA=20; // preguntas por práctica
-const KEY='do-simulador-v2';
 const OPC={
- tema:['Temario',[['all','Todo'],['ex','Tipo examen'],['5','Tema 5'],['6','Tema 6'],['7','Tema 7']]],
- n:['Preguntas',[[10,'10'],[20,'20'],[30,'30'],[50,'50']]],
+ tema:['Temario',[]],
+ n:['Preguntas',[[10,'10'],[15,'15'],[20,'20'],[30,'30'],[50,'50']]],
  min:['Tiempo',[[0,'Sin límite'],[20,'20 min'],[40,'40 min'],[60,'60 min']]],
  pen:['Cada fallo',[[0,'No resta'],[1/3,'Resta ⅓'],[.5,'Resta ½']]]
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const POR_ID=new Map(PREGUNTAS.map(q=>[q.id,q]));
-
 // Lo que se guarda: último resultado de cada pregunta (1 bien, 0 mal), ajustes y sesión a medias
-let D={hist:{},set:{tema:'all',n:30,min:40,pen:1/3},S:null,v:2},guarda=true;
-try{
- const x=JSON.parse(localStorage.getItem(KEY));
- if(x){D={...D,...x,set:{...D.set,...x.set},v:2};if(!x.v)D.set.pen=1/3} // antes venía sin penalización
- else for(const id of JSON.parse(localStorage.getItem('do-simulador-v1'))?.fails??[])D.hist[id]=0; // fallos de la versión anterior
-}catch{}
-if(D.S&&!D.S.L.every(x=>POR_ID.has(x.id)))D.S=null;
+let D,set,TEMAS,KEY,POR_ID,guarda=true,S=null,open=false,map=false,menu=false; // S = sesión en pantalla
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{guarda=false}};
-save();
+function cargar(a){
+ A=AJ.asig=a;KEY=ASIG[a].key;TEMAS=ASIG[a].temas;OPC.tema[1]=ASIG[a].filtro;
+ PREGUNTAS.splice(0,PREGUNTAS.length,...BANCO[a]);POR_ID=new Map(PREGUNTAS.map(q=>[q.id,q]));
+ D={hist:{},set:{tema:'all',n:ASIG[a].n,min:40,pen:1/3},S:null,v:2};
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x){D={...D,...x,set:{...D.set,...x.set},v:2};if(!x.v)D.set.pen=1/3} // antes venía sin penalización
+  else if(a==='do')for(const id of JSON.parse(localStorage.getItem('do-simulador-v1'))?.fails??[])D.hist[id]=0; // fallos de la versión anterior
+ }catch{}
+ if(D.S&&!D.S.L.every(x=>POR_ID.has(x.id)))D.S=null;
+ set=D.set;S=null;open=map=menu=false;save();guardaAj();tinte();
+}
+const tinte=()=>{document.documentElement.style.setProperty('--ac',hex(A));icono()};
 
-let S=null,open=false,map=false; // S = sesión en pantalla
-const set=D.set;
+// Logo: las cuatro respuestas de un test, dibujadas en 100 x 100; la última es la marcada
+const LOGO=[...[[8,8],[54,8],[8,54]].map(([x,y])=>`<rect x="${x}" y="${y}" width="38" height="38" rx="11" opacity=".38"/>`),'<path fill-rule="evenodd" d="M65 54h16a11 11 0 0 1 11 11v16a11 11 0 0 1-11 11H65a11 11 0 0 1-11-11V65a11 11 0 0 1 11-11zM61.5 74.5l3.9-3.9 5.1 5.1 10.2-10.2 3.9 3.9-14.1 14.1z"/>'];
+const logo=`<svg class="logo" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${LOGO.map(x=>`<g class="pz">${x}</g>`).join('')}</svg>`;
+// Primera apertura: entran las franjas, se monta el logo y se descubre el inicio
+async function apertura(){
+ AJ.visto=true;guardaAj();if(quieto()){$('#tel').hidden=true;return}
+ const yo=++turno;pon(A);
+ $('#tel').insertAdjacentHTML('beforeend',`<p class="ap">${logo}<strong>PoliTest</strong></p>`);$('#tel p').remove();
+ anima();await espera(2500);if(yo!==turno)return;
+ await mueve(false);if(yo===turno)$('#tel').hidden=true;
+}
+function anima(){
+ document.querySelectorAll('#tel>i').forEach((e,i)=>e.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:460,delay:i*60,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}));
+ document.querySelectorAll('#tel .pz').forEach((e,i)=>{const u=i===3;e.style.transformBox='fill-box';e.style.transformOrigin='center';
+  e.animate(u?[{transform:'scale(0)'},{transform:'scale(1.15)',offset:.7},{transform:'none'}]:[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:560,delay:600+i*90+(u?160:0),easing:'cubic-bezier(.2,.9,.25,1.12)',fill:'both'})});
+ $('#tel strong').animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:380,delay:1450,easing:'ease-out',fill:'both'});
+}
+const icono=()=>{let l=$('#ico');if(!l){l=document.createElement('link');l.id='ico';l.rel='icon';document.head.append(l)}l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="${hex(A)}"/><g fill="#fff" transform="translate(11 11) scale(.78)">${LOGO.join('')}</g></svg>`)};
+
+// Animación de entrada: tapa la pantalla con el color de la asignatura y la descubre
+const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+let turno=0;
+function pon(a){
+ const t=$('#tel');t.style.setProperty('--t',hex(a));
+ t.innerHTML=[0,1,2,3,4].map(i=>`<i style="--i:${i}"></i>`).join('')+`<p><b>${ASIG[a].sig}</b>${ASIG[a].nom}</p>`;t.hidden=false;
+}
+function mueve(tapar){
+ const K=tapar?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'none'},{transform:'translateY(-100%)'}];
+ document.querySelectorAll('#tel i').forEach((e,i)=>e.animate(K,{duration:460,delay:i*60,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}));
+ $('#tel p').animate(tapar?[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:tapar?300:160,delay:tapar?420:0,easing:'ease-out',fill:'both'});
+ return espera(720);
+}
+async function entrada(a,cambio){
+ if(quieto()){if(cambio){cargar(a);draw(true)}$('#tel').hidden=true;return}
+ const yo=++turno;pon(a);
+ if(cambio){await mueve(true);if(yo!==turno)return;cargar(a);draw(true)}
+ await espera(cambio?260:650);if(yo!==turno)return;
+ await mueve(false);if(yo===turno)$('#tel').hidden=true;
+}
 const pool=t=>PREGUNTAS.filter(q=>t==='all'||(t==='ex'?q.examen:t==='mal'?D.hist[q.id]===0:t==='7'?q.tema.startsWith('7'):q.tema===t));
 const q=i=>POR_ID.get(S.L[i].id);
 const good=i=>S.a[i]===S.L[i].o.indexOf(0); // en el banco la correcta es siempre la primera
@@ -163,14 +249,16 @@ function datos(d){
 }
 const seg=k=>`<div role="group" aria-label="${OPC[k][0]}"><p>${OPC[k][0]}</p><div class="seg">${OPC[k][1].map(([x,l])=>`<button data-set="${k}" data-v="${x}" aria-pressed="${String(set[k])===String(x)}">${l}</button>`).join('')}</div></div>`;
 
+const hechas=a=>{if(a===A)return PREGUNTAS.filter(x=>D.hist[x.id]===1).length;try{const h=JSON.parse(localStorage.getItem(ASIG[a].key))?.hist??{};return BANCO[a].filter(x=>h[x.id]===1).length}catch{return 0}};
+const selector=()=>`<div class="asig"><button id="asig" aria-expanded="${menu}" aria-label="Asignatura: ${ASIG[A].nom}. Cambiar"><span>Asignatura</span>${ASIG[A].sig}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>${menu?`<div class="menu" role="group" aria-label="Elegir asignatura">${Object.entries(ASIG).map(([a,x])=>{const h=hechas(a),n=BANCO[a].length;return `<button id="a-${a}" data-asig="${a}" aria-pressed="${a===A}"><span class="pt"><i style="--c:${hex(a)}"></i><span><b>${x.nom}</b><span class="mut">${h?`${h} de ${n} acertadas`:`${n} preguntas`}</span></span></span>${a===A?'<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 7.5l4.5 4.5L16 2"/></svg>':''}</button>`}).join('')}<div class="aj2"><div role="group" aria-label="Color de ${ASIG[A].nom}"><p>Color de ${ASIG[A].sig}</p><div class="sw">${Object.entries(COLOR).map(([k,h])=>`<button id="c-${k}" data-color="${k}" aria-label="${k}" title="${k}" aria-pressed="${AJ.color[A]===k}" style="--c:${h}"><i></i></button>`).join('')}</div></div></div></div>`:''}</div>`;
 function home(){
  const n=Math.min(set.n,pool(set.tema).length),tema=OPC.tema[1].find(x=>x[0]===set.tema)[1],mal=pool('mal').length;
  const fila=(t,nom)=>{const P=pool(t),b=P.filter(x=>D.hist[x.id]===1).length,p=Math.round(100*b/P.length);
   return `<button data-tema="${t}"><span><b>${nom}</b><span class="mut">${b?`${b} de ${P.length} acertadas`:`${P.length} preguntas`}</span></span><span class="bar" role="img" aria-label="${p} % acertado"><i style="width:${p}%"></i></span><em aria-hidden="true">›</em></button>`};
- return `<div class="w home"><h1>Dirección de Operaciones</h1><p class="mut">${PREGUNTAS.length} preguntas de PMP, MRP y programación</p>
+ return `<div class="w home"><div class="cab"><span class="marca">${logo}PoliTest</span>${selector()}</div><h1>${ASIG[A].nom}</h1><p class="mut">${PREGUNTAS.length} ${ASIG[A].sub}</p>
  ${D.S?`<section class="pend"><p><strong>${D.S.sim?'Simulacro':'Práctica'} a medias</strong><br><span class="mut">Vas por la ${D.S.i+1} de ${D.S.L.length}${D.S.min?'. El reloj sigue corriendo':''}.</span></p><button class="go" id="seguir">Continuar</button></section>`:''}
  <section class="sim"><div><h2>Simulacro de examen</h2><p>${n} preguntas${set.tema==='all'?'':' de '+tema.toLowerCase()}, ${set.min?set.min+' minutos':'sin límite'}${set.pen?`, cada fallo resta ${set.pen===.5?'½':'⅓'}`:''}</p></div><button class="go" id="sim">Empezar</button>${open?`<div class="set">${Object.keys(OPC).map(seg).join('')}</div>`:''}<button class="aj" id="aj" aria-expanded="${open}">${open?'Ocultar ajustes':'Cambiar ajustes'}</button></section>
- <h2>Practicar</h2><div class="rows">${mal?`<button data-tema="mal"><span><b>Mis fallos</b><span class="mut">${mal} ${mal===1?'pregunta':'preguntas'}</span></span><span></span><em aria-hidden="true">›</em></button>`:''}${fila('ex','Tipo examen')}${TEMAS.map(([t,x])=>fila(t,t+' · '+x)).join('')}</div>
+ <h2>Practicar</h2><div class="rows">${mal?`<button data-tema="mal"><span><b>Mis fallos</b><span class="mut">${mal} ${mal===1?'pregunta':'preguntas'}</span></span><span></span><em aria-hidden="true">›</em></button>`:''}${pool('ex').length?fila('ex','Tipo examen'):''}${TEMAS.map(([t,x])=>fila(t,t+' · '+x)).join('')}</div>
  ${guarda?'':'<p class="mut" style="margin-top:20px">Este navegador no deja guardar el progreso.</p>'}</div>`;
 }
 const cls=i=>[i===S.i?'cur':'',S.f[i]?'fl':'',show(i)&&(S.end||S.a[i]!=null)?(good(i)?'ok':S.a[i]==null?'':'ko'):S.a[i]!=null?'ans':''].join(' ').trim();
@@ -210,7 +298,10 @@ function terminar(){
 }
 $('#app').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.k)pick(+d.k);
+ if(b.id==='asig'){menu=!menu;draw()}
+ else if(d.asig){menu=false;if(d.asig===A)draw();else entrada(d.asig,true)}
+ else if(d.color){AJ.color[A]=d.color;guardaAj();tinte();draw()}
+ else if(d.k)pick(+d.k);
  else if(d.go)ir(+d.go);
  else if('fin' in d)terminar();
  else if('home' in d){if(D.S&&D.S.a.every(x=>x==null))D.S=null;S=null;save();draw(true)}
@@ -226,7 +317,9 @@ $('#app').addEventListener('click',e=>{
  else if(b.id==='rev'){S.rev=true;S.i=0;draw(true)}
  else if(b.id==='rep')start(false,mix(S.L.filter((_,i)=>!good(i)).map(x=>POR_ID.get(x.id))));
 });
+document.addEventListener('click',e=>{if(menu&&e.target.isConnected&&!e.target.closest('.asig')){menu=false;draw()}});
 document.addEventListener('keydown',e=>{
+ if(menu&&e.key==='Escape'){menu=false;draw();$('#asig').focus()}
  if(e.ctrlKey||e.metaKey||e.altKey||$('#dlg').open||!S||(S.end&&!S.rev))return;
  const k='abcd'.indexOf(e.key.toLowerCase());
  if(k>=0)pick(k);else if(e.key==='ArrowRight')ir(S.i+1);else if(e.key==='ArrowLeft')ir(S.i-1);
@@ -236,5 +329,5 @@ setInterval(()=>{
  if(resto()<=0)return finish();
  document.querySelectorAll('[data-clock]').forEach(x=>{x.textContent=clock();x.classList.toggle('low',resto()<300)});
 },500);
-draw();
+cargar(A);draw();AJ.visto?entrada(A,false):apertura();
 </script></body></html>

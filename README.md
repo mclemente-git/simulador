@@ -1,14 +1,16 @@
-# Simulador de test · Dirección de Operaciones
+# PoliTest
 
-Web para entrenar el examen tipo test: simulacro de 30 preguntas (cada fallo resta ⅓) o práctica por temas con corrección inmediata.
+Web para entrenar exámenes tipo test de Dirección de Operaciones y Tecnología Química Industrial (TQI): simulacro de 30 preguntas en Dirección de Operaciones y 15 en TQI (cada fallo resta ⅓) o práctica por temas con corrección inmediata.
 
-El progreso por tema se guarda en el navegador. Al practicar un tema salen 20 preguntas: primero las que no has hecho y luego las falladas.
+El botón de la derecha cambia de asignatura y permite elegir su color. El progreso de cada asignatura se guarda por separado en el navegador. Al practicar un tema salen 20 preguntas: primero las que no has hecho y luego las falladas.
 
 **Abrir el simulador:** https://mclemente-git.github.io/simulador/
 
 También funciona sin conexión: descarga el repositorio y abre `index.html`.
 
 ## Preguntas
+
+### Dirección de Operaciones
 
 | Tema | Preguntas | Archivo |
 |---|---|---|
@@ -17,6 +19,15 @@ También funciona sin conexión: descarga el repositorio y abre `index.html`.
 | 7.1 · Programación en una máquina | 49 | [tema-7-1.js](preguntas/tema-7-1.js) |
 | 7.2 · Máquinas en paralelo y taller de flujo | 40 | [tema-7-2.js](preguntas/tema-7-2.js) |
 | 7.3 · Taller de trabajo | 40 | [tema-7-3.js](preguntas/tema-7-3.js) |
+
+### Tecnología Química Industrial
+
+| Tema | Preguntas | Archivo |
+|---|---|---|
+| 7 · Absorción | 40 | [tqi-7.js](preguntas/tqi-7.js) |
+| 8 · Extracción | 40 | [tqi-8.js](preguntas/tqi-8.js) |
+| 9 · Destilación | 40 | [tqi-9.js](preguntas/tqi-9.js) |
+| 10 · Membranas | 40 | [tqi-10.js](preguntas/tqi-10.js) |
 
 ## Añadir una pregunta
 
@@ -37,8 +48,12 @@ Abre el archivo del tema y añade un bloque como este antes del `);` final. El b
 ```
 
 - **La primera opción es siempre la correcta.** La web las baraja.
-- El `id` no se puede repetir.
+- El `id` no se puede repetir. Los de TQI empiezan por `tqi-`.
 - `datos` y `examen` son opcionales. Si separas las columnas con dos espacios o más, `datos` sale como tabla. `examen: true` la incluye en «Tipo examen».
 - Procura que la correcta no sea siempre la más larga.
+
+## Añadir una asignatura
+
+En `index.html`, carga sus archivos de preguntas y guárdalos en `BANCO` como hace TQI. Después añade su entrada en `ASIG` (nombre, temas, preguntas del simulacro y clave de guardado) y su color inicial en `AJ.color`.
 
 El repositorio es público: escribe las preguntas con tus palabras y no subas diapositivas ni exámenes escaneados.
